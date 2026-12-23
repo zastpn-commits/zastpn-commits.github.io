@@ -59,8 +59,8 @@ export const profile = {
       value: 'Начальник юридичного відділу, Prozorro',
     },
     {
-      label: 'Ідентичність',
-      value: 'Родом із Луганщини',
+      label: 'Фокус',
+      value: 'Нормотворчість · Право · Державні політики',
     },
   ] satisfies CurrentRole[],
   about: [
