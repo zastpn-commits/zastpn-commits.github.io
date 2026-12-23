@@ -1,0 +1,133 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="about" class="section">
+  <div class="container section-grid">
+    <div class="section-header">
+      <span class="section-index">01</span>
+      <h2 class="section-title">Про мене</h2>
+      <p class="section-subtitle">
+        Системний підхід до права, політик і команд у державному та громадському секторах.
+      </p>
+    </div>
+
+    <div class="about-body">
+      <div class="about-paragraphs">
+        {profile.about.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <div class="competencies">
+        {profile.competencies.map((comp, idx) => (
+          <div class="comp-card">
+            <span class="comp-num mono">01.{idx + 1}</span>
+            <h3 class="comp-title">{comp.title}</h3>
+            <ul class="comp-list">
+              {comp.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .about-paragraphs p {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+
+  .competencies {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .comp-card {
+    padding: 1.5rem 1.25rem 1.5rem 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .comp-card:not(:first-child) {
+    padding-left: 1.25rem;
+  }
+
+  .comp-card:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .comp-num {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .comp-title {
+    margin: 0 0 0.85rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .comp-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .comp-list li {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .comp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 4px;
+    height: 4px;
+    background-color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .competencies {
+      grid-template-columns: 1fr;
+    }
+
+    .comp-card {
+      padding: 1.25rem 0 !important;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .comp-card:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

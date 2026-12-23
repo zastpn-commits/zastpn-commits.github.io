@@ -1,0 +1,86 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© {year} {profile.name}</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="mono footer-domain">zolotar.team</span>
+    </div>
+
+    <div class="footer-projects">
+      <span class="footer-label mono">Підпроєкти:</span>
+      {profile.subprojects.map((project) => (
+        <a
+          href={project.url}
+          class="footer-project-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {project.name} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--rule-strong);
+    background-color: var(--bg-subtle);
+    padding-block: 2rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-copy {
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .footer-domain {
+    font-size: 0.78rem;
+  }
+
+  .footer-projects {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .footer-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-project-link {
+    font-weight: 600;
+    color: var(--accent);
+    transition: color 150ms ease;
+  }
+
+  .footer-project-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

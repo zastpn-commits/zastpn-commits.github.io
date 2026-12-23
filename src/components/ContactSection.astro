@@ -1,0 +1,158 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="contact" class="section">
+  <div class="container section-grid">
+    <div class="section-header">
+      <span class="section-index">04</span>
+      <h2 class="section-title">Контакти</h2>
+      <p class="section-subtitle">
+        Відкритий до розмов про право, державні політики, інституційні проєкти та громадські ініціативи.
+      </p>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-row">
+        <span class="contact-label mono">Email</span>
+        <div class="contact-value-group">
+          <a href={`mailto:${profile.contacts.email}`} class="contact-link">
+            {profile.contacts.email}
+          </a>
+          <button
+            type="button"
+            class="copy-btn mono"
+            data-copy={profile.contacts.email}
+            aria-label="Скопіювати електронну пошту"
+          >
+            Скопіювати
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label mono">Telegram</span>
+        <a
+          href={profile.contacts.telegram.url}
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {profile.contacts.telegram.handle} <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label mono">Facebook</span>
+        <a
+          href={profile.contacts.facebook.url}
+          class="contact-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {profile.contacts.facebook.handle} <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>('.copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const value = copyBtn.dataset.copy;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = 'Скопійовано ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = original;
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      } catch {
+        // Fallback: no-op if clipboard is blocked
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact-list {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: center;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .contact-value-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .contact-link {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    transition: color 150ms ease;
+    word-break: break-word;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+  }
+
+  .contact-link .arrow {
+    color: var(--accent);
+    margin-left: 0.15rem;
+  }
+
+  .copy-btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: var(--bg);
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .copy-btn.copied {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .contact-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+</style>
