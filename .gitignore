@@ -16,6 +16,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Raw source photos in root (cropped version is tracked in src/assets/)
+# Raw source photos and font archive in root
 portrait-office.jpg
 portrait-studio.jpg
+Zakon Font/

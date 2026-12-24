@@ -30,6 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://zolotar.
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Zakon-Bold.otf" as="font" type="font/otf" crossorigin />
     <meta name="theme-color" content="#FFFFFF" />
 
     <!-- Open Graph -->
