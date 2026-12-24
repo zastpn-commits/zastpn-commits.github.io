@@ -12,15 +12,15 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-projects">
-      <span class="footer-label mono">Підпроєкти:</span>
+      <span class="footer-label mono">Підпроєкти на домені:</span>
       {profile.subprojects.map((project) => (
         <a
           href={project.url}
           class="footer-project-link"
-          target="_blank"
-          rel="noopener noreferrer"
+          title={project.description}
         >
-          {project.name} <span aria-hidden="true">↗</span>
+          <span>{project.name}</span>
+          <span aria-hidden="true">→</span>
         </a>
       ))}
     </div>
@@ -29,9 +29,10 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--rule-strong);
-    background-color: var(--bg-subtle);
-    padding-block: 2rem;
+    background-color: var(--ink);
+    color: rgba(255, 255, 255, 0.72);
+    border-top: 4px solid var(--accent);
+    padding-block: 2.5rem;
   }
 
   .footer-inner {
@@ -39,48 +40,59 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem 2rem;
-    font-size: 0.85rem;
-    color: var(--ink-muted);
+    gap: 1.25rem 2rem;
+    font-size: 0.88rem;
   }
 
   .footer-left {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
   .footer-copy {
-    color: var(--ink-secondary);
-    font-weight: 500;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .footer-sep {
+    color: rgba(255, 255, 255, 0.35);
   }
 
   .footer-domain {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
   }
 
   .footer-projects {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
 
   .footer-label {
     font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.58);
   }
 
   .footer-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
     font-weight: 600;
-    color: var(--accent);
-    transition: color 150ms ease;
+    color: #ffffff;
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .footer-project-link:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background-color: #ffffff;
+    color: var(--ink);
+    border-color: #ffffff;
   }
 </style>

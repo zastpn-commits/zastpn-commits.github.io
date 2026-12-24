@@ -16,16 +16,14 @@ import { profile } from '../data/profile';
       <div class="contact-row">
         <span class="contact-label mono">Email</span>
         <div class="contact-value-group">
-          <a href={`mailto:${profile.contacts.email}`} class="contact-link">
-            {profile.contacts.email}
-          </a>
           <button
             type="button"
-            class="copy-btn mono"
+            class="contact-link email-copy"
             data-copy={profile.contacts.email}
-            aria-label="Скопіювати електронну пошту"
+            title="Натисніть, щоб скопіювати адресу"
           >
-            Скопіювати
+            <span>{profile.contacts.email}</span>
+            <span class="copy-status mono" aria-live="polite">скопіювати</span>
           </button>
         </div>
       </div>
@@ -58,22 +56,22 @@ import { profile } from '../data/profile';
 </section>
 
 <script>
-  const copyBtn = document.querySelector<HTMLButtonElement>('.copy-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const value = copyBtn.dataset.copy;
+  const emailBtn = document.querySelector<HTMLButtonElement>('.email-copy');
+  const statusEl = emailBtn?.querySelector<HTMLElement>('.copy-status');
+  if (emailBtn && statusEl) {
+    emailBtn.addEventListener('click', async () => {
+      const value = emailBtn.dataset.copy;
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
-        const original = copyBtn.textContent;
-        copyBtn.textContent = 'Скопійовано ✓';
-        copyBtn.classList.add('copied');
+        statusEl.textContent = 'скопійовано ✓';
+        emailBtn.classList.add('copied');
         setTimeout(() => {
-          copyBtn.textContent = original;
-          copyBtn.classList.remove('copied');
-        }, 2000);
+          statusEl.textContent = 'скопіювати';
+          emailBtn.classList.remove('copied');
+        }, 2200);
       } catch {
-        // Fallback: no-op if clipboard is blocked
+        window.location.href = `mailto:${value}`;
       }
     });
   }
@@ -103,13 +101,11 @@ import { profile } from '../data/profile';
 
   .contact-value-group {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
   }
 
   .contact-link {
+    font-family: var(--font-sans);
     font-size: clamp(1rem, 2vw, 1.2rem);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -127,25 +123,27 @@ import { profile } from '../data/profile';
     margin-left: 0.15rem;
   }
 
-  .copy-btn {
-    padding: 0.38rem 0.7rem;
+  .email-copy {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .copy-status {
     font-size: 0.74rem;
     font-weight: 500;
-    color: var(--ink-secondary);
-    background-color: var(--bg);
-    border: 1px solid var(--rule);
-    cursor: pointer;
-    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    color: var(--ink-muted);
+    transition: color 150ms ease;
   }
 
-  .copy-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .copy-btn.copied {
-    border-color: var(--accent);
-    background-color: var(--accent-soft);
+  .email-copy:hover .copy-status,
+  .email-copy.copied .copy-status {
     color: var(--accent);
   }
 

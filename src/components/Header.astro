@@ -5,7 +5,6 @@ import { profile } from '../data/profile';
 <header class="site-header">
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label="Степан Золотар — на початок">
-      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">{profile.name}</span>
     </a>
 
@@ -16,37 +15,76 @@ import { profile } from '../data/profile';
       <a href="#contact">Контакти</a>
     </nav>
 
-    <div class="header-projects">
-      {profile.subprojects.map((project) => (
-        <a
-          href={project.url}
-          class="subproject-pill"
-          target="_blank"
-          rel="noopener noreferrer"
-          title={project.description}
-        >
-          <span class="pill-dot" aria-hidden="true"></span>
-          <span>{project.name}</span>
-          <span class="pill-arrow" aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Відкрити меню навігації"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+    </button>
   </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Мобільна навігація" hidden>
+    <div class="container mobile-nav-inner">
+      <a href="#about">Про мене</a>
+      <a href="#experience">Досвід</a>
+      <a href="#publications">Публікації</a>
+      <a href="#contact">Контакти</a>
+    </div>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
+
+  if (toggle && mobileNav) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Відкрити меню навігації');
+      mobileNav.hidden = true;
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeMenu();
+      } else {
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Закрити меню навігації');
+        mobileNav.hidden = false;
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    height: var(--header-h);
-    background-color: rgba(255, 255, 255, 0.94);
+    background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
   }
 
   .header-inner {
-    height: 100%;
+    height: var(--header-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -56,84 +94,121 @@ import { profile } from '../data/profile';
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
     font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: -0.02em;
+    font-size: 0.98rem;
+    letter-spacing: -0.025em;
+    color: var(--ink);
     white-space: nowrap;
   }
 
-  .brand-mark {
-    width: 10px;
-    height: 10px;
-    background-color: var(--accent);
-    flex-shrink: 0;
+  .brand:hover {
+    color: var(--accent);
   }
 
   .main-nav {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.85rem;
   }
 
   .main-nav a {
-    font-size: 0.875rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--ink-secondary);
     transition: color 150ms ease;
-    position: relative;
   }
 
   .main-nav a:hover {
     color: var(--accent);
   }
 
-  .header-projects {
-    display: flex;
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 0.5rem;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: var(--bg);
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
-  .subproject-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 500;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    white-space: nowrap;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  .menu-toggle:hover {
+    background-color: var(--ink);
   }
 
-  .subproject-pill:hover {
-    background-color: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-
-  .subproject-pill:hover .pill-dot {
+  .menu-toggle:hover .bar {
     background-color: #ffffff;
   }
 
-  .pill-dot {
-    width: 6px;
-    height: 6px;
-    background-color: var(--accent);
-    transition: background-color 150ms ease;
+  .menu-toggle .bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--ink);
+    transition: transform 180ms ease, opacity 150ms ease, background-color 150ms ease;
   }
 
-  .pill-arrow {
-    font-size: 0.85em;
-    line-height: 1;
+  .menu-toggle[aria-expanded='true'] {
+    background-color: var(--ink);
   }
 
-  @media (max-width: 820px) {
+  .menu-toggle[aria-expanded='true'] .bar {
+    background-color: #ffffff;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--rule);
+    background-color: var(--bg);
+    box-shadow: 0 12px 24px rgba(17, 19, 24, 0.08);
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .mobile-nav a {
+    padding-block: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    transition: color 150ms ease;
+  }
+
+  .mobile-nav a:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-nav a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
     .main-nav {
       display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
     }
   }
 </style>

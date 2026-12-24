@@ -7,7 +7,6 @@ import { profile } from '../data/profile';
 <section id="top" class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker mono">{profile.kicker}</p>
       <h1 class="hero-title">{profile.name}</h1>
       <p class="hero-lead">{profile.lead}</p>
 
@@ -29,8 +28,8 @@ import { profile } from '../data/profile';
         >
           Написати в Telegram <span aria-hidden="true">↗</span>
         </a>
-        <a href={`mailto:${profile.contacts.email}`} class="btn btn-secondary">
-          {profile.contacts.email}
+        <a href="#contact" class="btn btn-secondary">
+          Усі контакти <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
@@ -43,44 +42,32 @@ import { profile } from '../data/profile';
           width={680}
           height={850}
           widths={[400, 680]}
-          sizes="(max-width: 900px) 100vw, 400px"
+          sizes="(max-width: 740px) 100vw, 400px"
           quality={90}
           loading="eager"
           fetchpriority="high"
         />
       </div>
-      <figcaption class="portrait-caption mono">
-        <span>{profile.location}</span>
-        <span>zolotar.team</span>
-      </figcaption>
+      <figcaption class="portrait-caption mono">{profile.location}</figcaption>
     </figure>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(2.75rem, 6.5vw, 5.25rem);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.32fr) minmax(240px, 0.82fr);
+    gap: clamp(1.75rem, 4.5vw, 4.25rem);
     align-items: center;
   }
 
-  .hero-kicker {
-    margin: 0 0 1.25rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
   .hero-title {
-    margin: 0 0 1.5rem;
-    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    margin: 0 0 1.4rem;
+    font-size: clamp(2.4rem, 5.2vw, 4.25rem);
     font-weight: 700;
     line-height: 1.03;
     letter-spacing: -0.04em;
@@ -90,7 +77,7 @@ import { profile } from '../data/profile';
   .hero-lead {
     margin: 0 0 2rem;
     max-width: 56ch;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-size: clamp(1.02rem, 1.45vw, 1.18rem);
     line-height: 1.6;
     color: var(--ink-secondary);
   }
@@ -136,21 +123,9 @@ import { profile } from '../data/profile';
   }
 
   .portrait-frame {
-    position: relative;
     border: 1px solid var(--rule);
     background-color: var(--bg-subtle);
     overflow: hidden;
-  }
-
-  .portrait-frame::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background-color: var(--accent);
-    z-index: 2;
   }
 
   .portrait-frame img {
@@ -160,27 +135,31 @@ import { profile } from '../data/profile';
   }
 
   .portrait-caption {
-    display: flex;
-    justify-content: space-between;
     padding-top: 0.65rem;
     font-size: 0.74rem;
     color: var(--ink-muted);
     letter-spacing: 0.03em;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+      gap: 2rem;
+    }
+
+    .hero-meta {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+
+  @media (max-width: 720px) {
     .hero-grid {
       grid-template-columns: 1fr;
     }
 
     .hero-figure {
-      max-width: 360px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .hero-meta {
-      grid-template-columns: 1fr;
+      max-width: 340px;
     }
   }
 </style>
