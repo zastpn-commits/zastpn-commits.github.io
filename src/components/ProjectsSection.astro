@@ -87,7 +87,10 @@ import { profile } from '../data/profile';
                         <span class="act-number">{act.number}</span>
                         {act.date && <span class="act-date">{act.date}</span>}
                       </div>
-                      <span class="act-title">{act.title}</span>
+                      <div class="act-content">
+                        <span class="act-title">{act.title}</span>
+                        {act.summary && <p class="act-summary">{act.summary}</p>}
+                      </div>
                       <span class="act-arrow" aria-hidden="true">↗</span>
                     </a>
                   </li>
@@ -319,11 +322,25 @@ import { profile } from '../data/profile';
     color: var(--ink-muted);
   }
 
+  .act-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
   .act-title {
-    font-size: 0.93rem;
-    line-height: 1.5;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.48;
     color: var(--ink);
     transition: color 150ms ease;
+  }
+
+  .act-summary {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
   }
 
   .act-arrow {
