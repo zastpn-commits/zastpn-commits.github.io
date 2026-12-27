@@ -60,6 +60,59 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Balanced headings and orphan-free body text */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Visually stable font fallback for Zakon display font */
+.brand,
+.hero-title,
+.section-title,
+.comp-title,
+.org-name,
+.edu-institution,
+.award-title,
+.project-title,
+.footer-copy {
+  font-size-adjust: from-font;
+}
+
+/* Accessible skip-to-content link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  transform: translateY(-160%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -95,6 +148,90 @@ button:focus-visible {
 .section {
   padding-block: var(--section-py);
   border-top: 1px solid var(--rule);
+}
+
+/* Defer rendering strictly below-the-fold sections */
+.section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
+}
+
+/* Top-layer popover animation for mobile navigation (unscoped for @starting-style) */
+#mobile-nav[popover] {
+  position: fixed;
+  inset: var(--header-h) 0 auto 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--bg);
+  box-shadow: 0 12px 24px rgba(17, 19, 24, 0.08);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-nav[popover] {
+    transform: translateY(-8px);
+  }
+}
+
+#mobile-nav[popover]:popover-open {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0);
+
+    @starting-style {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+#mobile-nav[popover]::backdrop {
+  background-color: rgba(17, 19, 24, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+#mobile-nav[popover]:popover-open::backdrop {
+  background-color: rgba(17, 19, 24, 0.22);
+
+  @starting-style {
+    background-color: rgba(17, 19, 24, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-nav[popover],
+  #mobile-nav[popover]::backdrop {
+    transition-duration: 0.05s;
+  }
+}
+
+/* Fallback for browsers without native Popover API */
+@supports not selector(:popover-open) {
+  #mobile-nav[popover]:not([data-open='true']) {
+    display: none;
+  }
+
+  #mobile-nav[popover][data-open='true'] {
+    display: block;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .section-grid {

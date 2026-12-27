@@ -1,5 +1,4 @@
 ---
-import { profile } from '../data/profile';
 ---
 
 <header class="site-header">
@@ -9,16 +8,17 @@ import { profile } from '../data/profile';
     </a>
 
     <nav class="main-nav" aria-label="Основна навігація">
-      <a href="#about">Про мене</a>
-      <a href="#experience">Досвід</a>
-      <a href="#projects">Проєкти</a>
-      <a href="#publications">Публікації</a>
-      <a href="#contact">Контакти</a>
+      <a href="#about" data-nav-link="about">Про мене</a>
+      <a href="#experience" data-nav-link="experience">Досвід</a>
+      <a href="#projects" data-nav-link="projects">Проєкти</a>
+      <a href="#publications" data-nav-link="publications">Публікації</a>
+      <a href="#contact" data-nav-link="contact">Контакти</a>
     </nav>
 
     <button
       type="button"
       class="menu-toggle"
+      popovertarget="mobile-nav"
       aria-label="Відкрити меню навігації"
       aria-expanded="false"
       aria-controls="mobile-nav"
@@ -29,13 +29,15 @@ import { profile } from '../data/profile';
     </button>
   </div>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Мобільна навігація" hidden>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <nav id="mobile-nav" class="mobile-nav" popover="auto" aria-label="Мобільна навігація">
     <div class="container mobile-nav-inner">
-      <a href="#about">Про мене</a>
-      <a href="#experience">Досвід</a>
-      <a href="#projects">Проєкти</a>
-      <a href="#publications">Публікації</a>
-      <a href="#contact">Контакти</a>
+      <a href="#about" data-nav-link="about">Про мене</a>
+      <a href="#experience" data-nav-link="experience">Досвід</a>
+      <a href="#projects" data-nav-link="projects">Проєкти</a>
+      <a href="#publications" data-nav-link="publications">Публікації</a>
+      <a href="#contact" data-nav-link="contact">Контакти</a>
     </div>
   </nav>
 </header>
@@ -43,35 +45,108 @@ import { profile } from '../data/profile';
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
+  const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
 
   if (toggle && mobileNav) {
-    const closeMenu = () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Відкрити меню навігації');
-      mobileNav.hidden = true;
+    const syncState = (isOpen: boolean) => {
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Закрити меню навігації' : 'Відкрити меню навігації'
+      );
     };
 
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        closeMenu();
-      } else {
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Закрити меню навігації');
-        mobileNav.hidden = false;
-      }
-    });
+    if (supportsPopover) {
+      mobileNav.addEventListener('toggle', (event) => {
+        const isOpen = (event as ToggleEvent).newState === 'open';
+        syncState(isOpen);
+      });
 
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (mobileNav.matches(':popover-open')) {
+            mobileNav.hidePopover();
+          }
+        });
+      });
+    } else {
+      // Lightweight fallback for browsers without native Popover API
+      const closeFallback = () => {
+        mobileNav.removeAttribute('data-open');
+        syncState(false);
+      };
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !mobileNav.hidden) {
-        closeMenu();
-        toggle.focus();
+      toggle.addEventListener('click', () => {
+        const isOpen = mobileNav.getAttribute('data-open') === 'true';
+        if (isOpen) {
+          closeFallback();
+        } else {
+          mobileNav.setAttribute('data-open', 'true');
+          syncState(true);
+        }
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeFallback);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileNav.getAttribute('data-open') === 'true') {
+          closeFallback();
+          toggle.focus();
+        }
+      });
+    }
+  }
+
+  // Scroll Spy: highlight current section in header navigation
+  const sectionIds = ['about', 'experience', 'projects', 'publications', 'contact'];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+
+  if (sections.length > 0 && navLinks.length > 0 && 'IntersectionObserver' in window) {
+    const setActive = (activeId: string | null) => {
+      navLinks.forEach((link) => {
+        const isCurrent = activeId !== null && link.dataset.navLink === activeId;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const visibleSections = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
+
+        if (visibleSections.size === 0) {
+          if (window.scrollY < 200) setActive(null);
+          return;
+        }
+
+        // Pick the earliest visible section in document order
+        const current = sectionIds.find((id) => visibleSections.has(id)) ?? null;
+        setActive(current);
+      },
+      {
+        rootMargin: '-18% 0px -55% 0px',
+        threshold: [0, 0.25, 0.5],
       }
-    });
+    );
+
+    sections.forEach((section) => observer.observe(section));
   }
 </script>
 
@@ -123,8 +198,45 @@ import { profile } from '../data/profile';
     transition: color 150ms ease;
   }
 
-  .main-nav a:hover {
+  .main-nav a:hover,
+  .main-nav a.is-active {
     color: var(--accent);
+  }
+
+  .main-nav a.is-active {
+    font-weight: 600;
+  }
+
+  /* Pure CSS Scroll-Driven Reading Progress Indicator */
+  .scroll-progress {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-scroll-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .scroll-progress {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background-color: var(--accent);
+        transform-origin: 0 50%;
+        animation: grow-scroll-progress auto linear;
+        animation-timeline: scroll(root block);
+        pointer-events: none;
+      }
+    }
   }
 
   .menu-toggle {
@@ -178,12 +290,6 @@ import { profile } from '../data/profile';
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  .mobile-nav {
-    border-top: 1px solid var(--rule);
-    background-color: var(--bg);
-    box-shadow: 0 12px 24px rgba(17, 19, 24, 0.08);
-  }
-
   .mobile-nav-inner {
     display: flex;
     flex-direction: column;
@@ -203,7 +309,8 @@ import { profile } from '../data/profile';
     border-bottom: none;
   }
 
-  .mobile-nav a:hover {
+  .mobile-nav a:hover,
+  .mobile-nav a.is-active {
     color: var(--accent);
   }
 

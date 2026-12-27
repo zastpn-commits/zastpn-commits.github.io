@@ -47,6 +47,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://zolotar.
     <meta name="twitter:description" content={description} />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Перейти до змісту</a>
     <slot />
   </body>
 </html>

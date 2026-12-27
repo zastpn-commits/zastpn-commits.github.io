@@ -2,7 +2,7 @@
 import { profile } from '../data/profile';
 ---
 
-<section id="projects" class="section">
+<section id="projects" class="section section-deferred">
   <div class="container section-grid">
     <div class="section-header">
       <span class="section-index">03</span>
@@ -63,6 +63,7 @@ import { profile } from '../data/profile';
               id={`tab-${group.id}`}
               aria-selected={idx === 0 ? 'true' : 'false'}
               aria-controls={`panel-${group.id}`}
+              tabindex={idx === 0 ? 0 : -1}
               data-tab-target={group.id}
             >
               <span>{group.label}</span>
@@ -112,20 +113,39 @@ import { profile } from '../data/profile';
 </section>
 
 <script>
-  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-tab-target]');
+  const tabButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-tab-target]')
+  );
   const tabPanels = document.querySelectorAll<HTMLElement>('[data-tab-panel]');
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tabTarget;
-      tabButtons.forEach((b) => {
-        const isActive = b.dataset.tabTarget === target;
-        b.classList.toggle('active', isActive);
-        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      });
-      tabPanels.forEach((p) => {
-        p.hidden = p.dataset.tabPanel !== target;
-      });
+  const activateTab = (targetBtn: HTMLButtonElement, moveFocus = false) => {
+    const target = targetBtn.dataset.tabTarget;
+    tabButtons.forEach((b) => {
+      const isActive = b.dataset.tabTarget === target;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      b.tabIndex = isActive ? 0 : -1;
+    });
+    tabPanels.forEach((p) => {
+      p.hidden = p.dataset.tabPanel !== target;
+    });
+    if (moveFocus) targetBtn.focus();
+  };
+
+  tabButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (event) => {
+      let nextIdx: number | null = null;
+      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+      else if (event.key === 'ArrowLeft')
+        nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else if (event.key === 'Home') nextIdx = 0;
+      else if (event.key === 'End') nextIdx = tabButtons.length - 1;
+
+      if (nextIdx !== null) {
+        event.preventDefault();
+        activateTab(tabButtons[nextIdx], true);
+      }
     });
   });
 </script>
@@ -258,13 +278,38 @@ import { profile } from '../data/profile';
     color: var(--ink-muted);
   }
 
-  /* Legal Acts Tabs */
+  /* Legal Acts Tabs with CSS Anchor Positioning Underline */
   .acts-tabs {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
     border-bottom: 1px solid var(--rule);
     margin-top: 0.25rem;
+  }
+
+  .acts-tabs::before {
+    content: '';
+    position: absolute;
+    position-anchor: --active-acts-tab;
+    inset-block-start: calc(anchor(self-end) - 2px);
+    inset-inline-start: anchor(self-start);
+    inset-inline-end: anchor(self-end);
+    block-size: 2px;
+    background-color: var(--accent);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .acts-tabs::before {
+      transition: inset 0.2s ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .acts-tabs::before {
+      background-color: CanvasText;
+    }
   }
 
   .tab-btn {
@@ -281,7 +326,7 @@ import { profile } from '../data/profile';
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     cursor: pointer;
-    transition: color 150ms ease, border-color 150ms ease;
+    transition: color 150ms ease;
   }
 
   .tab-btn:hover {
@@ -291,7 +336,17 @@ import { profile } from '../data/profile';
   .tab-btn.active {
     color: var(--accent);
     font-weight: 600;
-    border-bottom-color: var(--accent);
+    anchor-name: --active-acts-tab;
+  }
+
+  @supports not (position-anchor: --active-acts-tab) {
+    .acts-tabs::before {
+      content: none;
+    }
+
+    .tab-btn.active {
+      border-block-end: 2px solid var(--accent);
+    }
   }
 
   .tab-count {
