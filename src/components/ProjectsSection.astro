@@ -23,20 +23,38 @@ import { profile } from '../data/profile';
                 <span class="project-cat">{project.category}</span>
               </div>
               <h4 class="project-title">
-                <a
-                  href={project.url}
-                  class="entity-link"
-                  target={project.external ? '_blank' : undefined}
-                  rel={project.external ? 'noopener noreferrer' : undefined}
-                >
-                  {project.title}{' '}
-                  <span class="ext-arrow" aria-hidden="true">
-                    {project.external ? '↗' : '→'}
-                  </span>
-                </a>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    class="entity-link"
+                    target={project.external ? '_blank' : undefined}
+                    rel={project.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {project.title}{' '}
+                    <span class="ext-arrow" aria-hidden="true">
+                      {project.external ? '↗' : '→'}
+                    </span>
+                  </a>
+                ) : (
+                  project.title
+                )}
               </h4>
               {project.organization && (
-                <p class="project-org">{project.organization}</p>
+                <p class="project-org">
+                  {project.organizationUrl ? (
+                    <a
+                      href={project.organizationUrl}
+                      class="entity-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {project.organization}{' '}
+                      <span class="ext-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    project.organization
+                  )}
+                </p>
               )}
               <p class="project-desc">{project.description}</p>
               {project.highlights && project.highlights.length > 0 && (
@@ -247,11 +265,22 @@ import { profile } from '../data/profile';
     color: var(--accent);
   }
 
+  .project-org .entity-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .project-org .entity-link:hover .ext-arrow {
+    color: var(--accent-hover);
+  }
+
   .project-desc {
     margin: 0;
+    max-width: 66ch;
     font-size: 0.9rem;
     color: var(--ink-secondary);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .project-highlights {
@@ -272,10 +301,14 @@ import { profile } from '../data/profile';
   }
 
   .project-highlights li::before {
-    content: '—';
+    content: '';
     position: absolute;
     left: 0;
-    color: var(--ink-muted);
+    top: 0.62em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--accent);
   }
 
   /* Legal Acts Tabs with CSS Anchor Positioning Underline */
