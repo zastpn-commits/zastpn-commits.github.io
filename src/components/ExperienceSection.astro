@@ -74,7 +74,9 @@ import { profile } from '../data/profile';
             <article class="edu-card">
               <div class="edu-meta mono">
                 <span class="edu-period">{edu.period}</span>
-                <span class="edu-degree">{edu.degree}</span>
+                <span class="edu-degree">
+                  {edu.degree}{edu.honors ? ' · з відзнакою' : ''}
+                </span>
               </div>
               <h4 class="edu-institution">
                 {edu.url ? (
@@ -91,6 +93,7 @@ import { profile } from '../data/profile';
                 )}
               </h4>
               <p class="edu-program">{edu.program}</p>
+              {edu.note && <p class="edu-note">{edu.note}</p>}
             </article>
           ))}
         </div>
@@ -296,10 +299,18 @@ import { profile } from '../data/profile';
   }
 
   .edu-program {
-    margin: auto 0 0;
-    font-size: 0.9rem;
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
     color: var(--ink-secondary);
     line-height: 1.45;
+  }
+
+  .edu-note {
+    margin: 0.55rem 0 0;
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
   }
 
   .awards-grid {

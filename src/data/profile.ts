@@ -27,9 +27,11 @@ export interface CivicItem {
 export interface EducationItem {
   period: string;
   degree: string;
+  honors?: boolean;
   institution: string;
   url?: string;
   program: string;
+  note?: string;
 }
 
 export interface AwardItem {
@@ -192,9 +194,11 @@ export const profile = {
     {
       period: '09.2024 – 12.2025',
       degree: 'Магістр',
+      honors: true,
       institution: 'Київський національний університет імені Тараса Шевченка',
       url: 'https://knu.ua/',
       program: 'Публічне управління та адміністрування',
+      note: 'Магістерська робота: «Удосконалення адміністративно-правових та організаційних методів публічного управління як чинник підвищення його ефективності»',
     },
     {
       period: '03.2024 – 09.2024',
@@ -206,13 +210,16 @@ export const profile = {
     {
       period: '09.2017 – 01.2019',
       degree: 'Магістр',
+      honors: true,
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
       url: 'https://snu.edu.ua/',
       program: 'Право',
+      note: 'Магістерська робота: «Законодавче регулювання участі молоді у формуванні державної політики в Україні: проблеми та перспективи»',
     },
     {
       period: '09.2013 – 06.2017',
       degree: 'Бакалавр',
+      honors: true,
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
       url: 'https://snu.edu.ua/',
       program: 'Історія',
