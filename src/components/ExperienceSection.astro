@@ -21,7 +21,20 @@ import { profile } from '../data/profile';
               <div class="timeline-period mono">{job.period}</div>
               <div class="timeline-content">
                 <div class="org-header">
-                  <h4 class="org-name">{job.organization}</h4>
+                  <h4 class="org-name">
+                    {job.url ? (
+                      <a
+                        href={job.url}
+                        class="entity-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {job.organization} <span class="ext-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      job.organization
+                    )}
+                  </h4>
                   {job.context && <span class="org-context">{job.context}</span>}
                 </div>
                 <p class="role-title">{job.role}</p>
@@ -62,7 +75,20 @@ import { profile } from '../data/profile';
               <div class="compact-row">
                 <span class="compact-period mono">{edu.period}</span>
                 <div>
-                  <div class="compact-title">{edu.institution}</div>
+                  <div class="compact-title">
+                    {edu.url ? (
+                      <a
+                        href={edu.url}
+                        class="entity-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {edu.institution} <span class="ext-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      edu.institution
+                    )}
+                  </div>
                   <div class="compact-sub">{edu.program}</div>
                 </div>
               </div>
@@ -147,6 +173,30 @@ import { profile } from '../data/profile';
     letter-spacing: -0.01em;
     line-height: 1.25;
     color: var(--ink);
+  }
+
+  .entity-link {
+    display: inline;
+    color: inherit;
+    transition: color 150ms ease;
+  }
+
+  .entity-link:hover {
+    color: var(--accent);
+  }
+
+  .ext-arrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 150ms ease, transform 150ms ease;
+  }
+
+  .entity-link:hover .ext-arrow {
+    color: var(--accent);
+    transform: translate(1px, -1px);
   }
 
   .org-context {

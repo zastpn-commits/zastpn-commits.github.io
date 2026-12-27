@@ -11,6 +11,7 @@ export interface Competency {
 export interface ExperienceItem {
   period: string;
   organization: string;
+  url?: string;
   context?: string;
   role: string;
   highlights?: string[];
@@ -26,6 +27,7 @@ export interface CivicItem {
 export interface EducationItem {
   period: string;
   institution: string;
+  url?: string;
   program: string;
 }
 
@@ -98,6 +100,7 @@ export const profile = {
     {
       period: 'з 04.2026',
       organization: 'Prozorro',
+      url: 'https://prozorro.gov.ua/',
       context: 'Державна IT-компанія, що адмініструє систему публічних закупівель',
       role: 'Head of Legal',
       highlights: [
@@ -108,6 +111,7 @@ export const profile = {
     {
       period: '12.2024 – 04.2026',
       organization: 'Національна комісія з цінних паперів та фондового ринку (НКЦПФР)',
+      url: 'https://www.nssmc.gov.ua/',
       context: 'Регулятор ринків капіталу та організованих товарних ринків',
       role: 'Директор департаменту правового розвитку · заступник директора юридичного департаменту',
       highlights: [
@@ -119,6 +123,7 @@ export const profile = {
     {
       period: '01.2024 – 12.2024',
       organization: 'Державне агентство водних ресурсів України',
+      url: 'https://www.davr.gov.ua/',
       context: 'Реалізація державної політики у сфері використання та охорони вод',
       role: 'Керівник відділу, юрист, уповноважений із запобігання корупції',
       highlights: [
@@ -128,6 +133,7 @@ export const profile = {
     {
       period: '03.2023 – 12.2023',
       organization: 'Представництво Президента України в Автономній Республіці Крим',
+      url: 'https://ppu.gov.ua/',
       context: 'Державний орган із формування політики деокупації та реінтеграції Криму',
       role: 'Керівник відділу з питань деокупації та реінтеграції АР Крим',
       highlights: [
@@ -146,11 +152,13 @@ export const profile = {
     {
       period: '01.2020 – 07.2020',
       organization: 'Національне агентство із забезпечення якості вищої освіти (НАЗЯВО)',
+      url: 'https://naqa.gov.ua/',
       role: 'Провідний фахівець з підготовки засідань Агентства та роботи з галузевими експертними радами',
     },
     {
       period: '09.2018 – 12.2019',
       organization: 'Асоціація УМДПЛ',
+      url: 'https://umdpl.info/',
       context: 'Громадська організація, що сприяє реформі органів правопорядку',
       role: 'Аналітик із питань державної політики та парламентської аналітики',
     },
@@ -183,21 +191,25 @@ export const profile = {
     {
       period: '09.2024 – 12.2025',
       institution: 'Київський національний університет імені Тараса Шевченка',
+      url: 'https://knu.ua/',
       program: 'Публічне управління та адміністрування, магістр',
     },
     {
       period: '03.2024 – 09.2024',
       institution: 'Національний університет «Києво-Могилянська академія»',
+      url: 'https://www.ukma.edu.ua/',
       program: 'Сертифікатна програма «Школа нормотворчості»',
     },
     {
       period: '09.2017 – 01.2019',
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
+      url: 'https://snu.edu.ua/',
       program: 'Право, магістр',
     },
     {
       period: '09.2013 – 06.2017',
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
+      url: 'https://snu.edu.ua/',
       program: 'Історія, бакалавр',
     },
   ] satisfies EducationItem[],
