@@ -60,6 +60,7 @@ export interface FeaturedProject {
   url: string;
   external?: boolean;
   description: string;
+  highlights?: string[];
 }
 
 export interface LegalActItem {
@@ -325,6 +326,10 @@ export const profile = {
       external: true,
       description:
         'Повний юридичний супровід реорганізації державної установи, що адмініструє IT-інфраструктуру ринків капіталу, у товариство з обмеженою відповідальністю.',
+      highlights: [
+        'Розробив і забезпечив ухвалення нового колективного договору компанії, який не оновлювався з 2011 року',
+        'Забезпечив переоформлення документів у НКЦПФР, пов’язаних із провадженням ліцензованої діяльності',
+      ],
     },
     {
       period: 'zolotar.team/fri-code/',
