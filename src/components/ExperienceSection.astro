@@ -61,6 +61,14 @@ import { profile } from '../data/profile';
                 <h4 class="org-name">{item.organization}</h4>
                 <p class="role-title">{item.role}</p>
                 {item.details && <p class="role-details">{item.details}</p>}
+                {item.relatedLink && (
+                  <p class="role-details">
+                    {item.relatedLink.prefix}{' '}
+                    <a href={item.relatedLink.url} class="inline-accent-link">
+                      {item.relatedLink.label} <span aria-hidden="true">→</span>
+                    </a>
+                  </p>
+                )}
               </div>
             </article>
           ))}
@@ -218,6 +226,19 @@ import { profile } from '../data/profile';
     font-size: 0.9rem;
     color: var(--ink-secondary);
     line-height: 1.55;
+  }
+
+  .inline-accent-link {
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    transition: color 150ms ease;
+  }
+
+  .inline-accent-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .role-highlights {

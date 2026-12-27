@@ -22,6 +22,11 @@ export interface CivicItem {
   organization: string;
   role: string;
   details?: string;
+  relatedLink?: {
+    prefix: string;
+    label: string;
+    url: string;
+  };
 }
 
 export interface EducationItem {
@@ -173,6 +178,11 @@ export const profile = {
       role: 'Голова ФРІ (2019 – 2020) · Голова Секретаріату (2017 – 2019) · Член Ради Старійшин (2022 – 2024)',
       details:
         'Одна з найбільших мережевих молодіжних громадських організацій України з понад 20-річною історією.',
+      relatedLink: {
+        prefix: 'Створив онлайн-версію внутрішніх правил організації —',
+        label: 'Кодекс ФРІ',
+        url: '/fri-code/',
+      },
     },
     {
       period: '12.2021 – 10.2025',

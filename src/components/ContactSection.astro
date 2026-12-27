@@ -15,17 +15,9 @@ import { profile } from '../data/profile';
     <div class="contact-list">
       <div class="contact-row">
         <span class="contact-label mono">Email</span>
-        <div class="contact-value-group">
-          <button
-            type="button"
-            class="contact-link email-copy"
-            data-copy={profile.contacts.email}
-            title="Натисніть, щоб скопіювати адресу"
-          >
-            <span>{profile.contacts.email}</span>
-            <span class="copy-status mono" aria-live="polite">скопіювати</span>
-          </button>
-        </div>
+        <a href={`mailto:${profile.contacts.email}`} class="contact-link">
+          {profile.contacts.email} <span class="arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div class="contact-row">
@@ -55,28 +47,6 @@ import { profile } from '../data/profile';
   </div>
 </section>
 
-<script>
-  const emailBtn = document.querySelector<HTMLButtonElement>('.email-copy');
-  const statusEl = emailBtn?.querySelector<HTMLElement>('.copy-status');
-  if (emailBtn && statusEl) {
-    emailBtn.addEventListener('click', async () => {
-      const value = emailBtn.dataset.copy;
-      if (!value) return;
-      try {
-        await navigator.clipboard.writeText(value);
-        statusEl.textContent = 'скопійовано ✓';
-        emailBtn.classList.add('copied');
-        setTimeout(() => {
-          statusEl.textContent = 'скопіювати';
-          emailBtn.classList.remove('copied');
-        }, 2200);
-      } catch {
-        window.location.href = `mailto:${value}`;
-      }
-    });
-  }
-</script>
-
 <style>
   .contact-list {
     border-top: 1px solid var(--rule-strong);
@@ -99,11 +69,6 @@ import { profile } from '../data/profile';
     color: var(--ink-muted);
   }
 
-  .contact-value-group {
-    display: flex;
-    align-items: center;
-  }
-
   .contact-link {
     font-family: var(--font-sans);
     font-size: clamp(1rem, 2vw, 1.2rem);
@@ -121,30 +86,6 @@ import { profile } from '../data/profile';
   .contact-link .arrow {
     color: var(--accent);
     margin-left: 0.15rem;
-  }
-
-  .email-copy {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.65rem;
-    padding: 0;
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .copy-status {
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: var(--ink-muted);
-    transition: color 150ms ease;
-  }
-
-  .email-copy:hover .copy-status,
-  .email-copy.copied .copy-status {
-    color: var(--accent);
   }
 
   @media (max-width: 600px) {
