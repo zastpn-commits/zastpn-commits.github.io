@@ -748,10 +748,6 @@ export const profile = {
   ] satisfies SubprojectItem[],
   contacts: {
     email: 'stepan.zolotar@gmail.com',
-    telegram: {
-      handle: '@stepan.zolotar',
-      url: 'https://t.me/stepan.zolotar',
-    },
     facebook: {
       handle: 'fb.com/stepan.zolotar',
       url: 'https://fb.com/stepan.zolotar',
