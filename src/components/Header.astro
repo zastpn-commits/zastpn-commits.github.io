@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 <header class="site-header">
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label="Степан Золотар — на початок">
-      <span class="brand-name">{profile.name}</span>
+      <span class="brand-monogram">СЗ</span>
     </a>
 
     <nav class="main-nav" aria-label="Основна навігація">
@@ -96,14 +96,16 @@ import { profile } from '../data/profile';
     align-items: center;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: -0.015em;
-    color: var(--ink);
+    font-size: 1.38rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
     white-space: nowrap;
+    transition: color 150ms ease;
   }
 
   .brand:hover {
-    color: var(--accent);
+    color: var(--accent-hover);
   }
 
   .main-nav {
