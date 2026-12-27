@@ -19,14 +19,15 @@ import { profile } from '../data/profile';
       <div class="container card-grid">
         <div class="card-copy">
           <h1 class="hero-title">{profile.name}</h1>
+          <p class="card-subtitle">Правник і управлінець. Родом із Луганщини.</p>
 
           <p class="card-bio">
-            Правник і управлінець. Очолюю юридичний напрям у Prozorro; раніше будував юридичні служби та формував державні політики у Національній комісії з цінних паперів та фондового ринку, Представництві Президента України в Автономній Республіці Крим, Міністерстві реінтеграції та Держводагентстві. Родом із Луганщини.
+            Очолюю юридичний напрям у Prozorro; раніше будував юридичні служби та формував державні політики у Національній комісії з цінних паперів та фондового ринку, Представництві Президента України в Автономній Республіці Крим, Міністерстві реінтеграції та Держводагентстві.
           </p>
 
           <dl class="facts-grid">
             <div class="fact-item">
-              <dt class="fact-label mono">Зараз</dt>
+              <dt class="fact-label">Зараз</dt>
               <dd class="fact-value">
                 Head of Legal у{' '}
                 <a href="https://prozorro.gov.ua/" target="_blank" rel="noopener noreferrer" class="fact-link">
@@ -36,7 +37,7 @@ import { profile } from '../data/profile';
             </div>
 
             <div class="fact-item">
-              <dt class="fact-label mono">Спільноти</dt>
+              <dt class="fact-label">Спільноти</dt>
               <dd class="fact-value">
                 Десятий Голова{' '}
                 <a href="https://fri.com.ua/" target="_blank" rel="noopener noreferrer" class="fact-link">
@@ -49,7 +50,7 @@ import { profile } from '../data/profile';
             </div>
 
             <div class="fact-item">
-              <dt class="fact-label mono">Шрифтовий факт</dt>
+              <dt class="fact-label">Шрифтовий факт</dt>
               <dd class="fact-value">
                 Співавтор проєкту постанови ВРУ про{' '}
                 <a href="https://itd.rada.gov.ua/billInfo/Bills/Card/42499" target="_blank" rel="noopener noreferrer" class="fact-link">
@@ -60,7 +61,7 @@ import { profile } from '../data/profile';
             </div>
 
             <div class="fact-item">
-              <dt class="fact-label mono">Дослідження й тексти</dt>
+              <dt class="fact-label">Дослідження й тексти</dt>
               <dd class="fact-value">
                 Співавтор дослідження про{' '}
                 <a href="https://umdpl.info/library/cctv-report/" target="_blank" rel="noopener noreferrer" class="fact-link">
@@ -168,7 +169,7 @@ import { profile } from '../data/profile';
   }
 
   .hero-title {
-    margin: 0 0 1rem;
+    margin: 0 0 0.55rem;
     font-family: var(--font-display);
     font-size: clamp(2.35rem, 4.8vw, 3.9rem);
     font-weight: 700;
@@ -177,10 +178,20 @@ import { profile } from '../data/profile';
     color: var(--ink);
   }
 
+  .card-subtitle {
+    margin: 0 0 1.15rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--accent);
+    font-size-adjust: from-font;
+  }
+
   .card-bio {
-    margin: 0 0 1.65rem;
+    margin: 0 0 1.55rem;
     max-width: 60ch;
-    font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+    font-size: clamp(0.96rem, 1.15vw, 1.03rem);
     line-height: 1.62;
     color: var(--ink-secondary);
   }
@@ -210,12 +221,14 @@ import { profile } from '../data/profile';
   }
 
   .fact-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    font-size-adjust: from-font;
   }
 
   .fact-value {
