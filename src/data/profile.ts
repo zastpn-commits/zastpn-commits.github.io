@@ -26,6 +26,7 @@ export interface CivicItem {
 
 export interface EducationItem {
   period: string;
+  degree: string;
   institution: string;
   url?: string;
   program: string;
@@ -190,27 +191,31 @@ export const profile = {
   education: [
     {
       period: '09.2024 – 12.2025',
+      degree: 'Магістр',
       institution: 'Київський національний університет імені Тараса Шевченка',
       url: 'https://knu.ua/',
-      program: 'Публічне управління та адміністрування, магістр',
+      program: 'Публічне управління та адміністрування',
     },
     {
       period: '03.2024 – 09.2024',
+      degree: 'Сертифікат',
       institution: 'Національний університет «Києво-Могилянська академія»',
       url: 'https://www.ukma.edu.ua/',
-      program: 'Сертифікатна програма «Школа нормотворчості»',
+      program: 'Програма «Школа нормотворчості»',
     },
     {
       period: '09.2017 – 01.2019',
+      degree: 'Магістр',
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
       url: 'https://snu.edu.ua/',
-      program: 'Право, магістр',
+      program: 'Право',
     },
     {
       period: '09.2013 – 06.2017',
+      degree: 'Бакалавр',
       institution: 'Східноукраїнський національний університет імені Володимира Даля',
       url: 'https://snu.edu.ua/',
-      program: 'Історія, бакалавр',
+      program: 'Історія',
     },
   ] satisfies EducationItem[],
   awards: [
