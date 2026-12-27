@@ -1,24 +1,300 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ExperienceSection from '../components/ExperienceSection.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
-import PublicationsSection from '../components/PublicationsSection.astro';
-import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
+import portraitOffice from '../assets/portrait-office-cropped.jpg';
+import { profile } from '../data/profile';
 ---
 
 <BaseLayout>
-  <Header />
-  <main id="main-content">
-    <Hero />
-    <AboutSection />
-    <ExperienceSection />
-    <ProjectsSection />
-    <PublicationsSection />
-    <ContactSection />
-  </main>
-  <Footer />
+  <div class="card-shell">
+    <header class="mini-header">
+      <div class="container mini-header-inner">
+        <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a>
+        <span class="mini-loc mono">{profile.location}</span>
+      </div>
+    </header>
+
+    <main id="main-content" class="card-main">
+      <div class="container card-grid">
+        <div class="card-copy">
+          <h1 class="hero-title">{profile.name}</h1>
+
+          <p class="card-bio">
+            Правник і управлінець. Очолюю юридичний напрям у Prozorro; раніше будував юридичні служби та формував державні політики у Національній комісії з цінних паперів та фондового ринку, Представництві Президента України в Автономній Республіці Крим, Міністерстві реінтеграції та Держводагентстві. Родом із Луганщини.
+          </p>
+
+          <dl class="facts-grid">
+            <div class="fact-item">
+              <dt class="fact-label mono">Зараз</dt>
+              <dd class="fact-value">
+                Head of Legal у{' '}
+                <a href="https://prozorro.gov.ua/" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  Prozorro <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>
+              </dd>
+            </div>
+
+            <div class="fact-item">
+              <dt class="fact-label mono">Спільноти</dt>
+              <dd class="fact-value">
+                Десятий Голова{' '}
+                <a href="https://fri.com.ua/" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  ФРІ <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>, Наглядова рада{' '}
+                <a href="https://numo.org.ua/" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  НУМО <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>, ГО «Правозахисна ініціатива»
+              </dd>
+            </div>
+
+            <div class="fact-item">
+              <dt class="fact-label mono">Шрифтовий факт</dt>
+              <dd class="fact-value">
+                Співавтор проєкту постанови ВРУ про{' '}
+                <a href="https://itd.rada.gov.ua/billInfo/Bills/Card/42499" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  відмову від російських шрифтів <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>{' '}
+                — заголовки цього сайту набрано українським шрифтом Zakon
+              </dd>
+            </div>
+
+            <div class="fact-item">
+              <dt class="fact-label mono">Дослідження й тексти</dt>
+              <dd class="fact-value">
+                Співавтор дослідження про{' '}
+                <a href="https://umdpl.info/library/cctv-report/" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  міські камери відеоспостереження <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>{' '}
+                та колонок у{' '}
+                <a href="https://zn.ua/ukr/author/stepan-zolotar" target="_blank" rel="noopener noreferrer" class="fact-link">
+                  ZN.UA <span class="ext-arrow" aria-hidden="true">↗</span>
+                </a>{' '}
+                і LB.ua
+              </dd>
+            </div>
+          </dl>
+
+          <div class="card-contacts">
+            <a href={`mailto:${profile.contacts.email}`} class="btn btn-primary">
+              {profile.contacts.email} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={profile.contacts.facebook.url}
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="card-figure">
+          <div class="portrait-frame">
+            <Image
+              src={portraitOffice}
+              alt="Степан Золотар"
+              width={680}
+              height={850}
+              widths={[400, 680]}
+              sizes="(max-width: 740px) 100vw, 360px"
+              quality={90}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </figure>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
 </BaseLayout>
+
+<style>
+  .card-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-header {
+    height: var(--header-h);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .mini-header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.38rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    transition: color 150ms ease;
+  }
+
+  .brand:hover {
+    color: var(--accent-hover);
+  }
+
+  .mini-loc {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .card-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2rem, 4.5vh, 3.5rem);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.72fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 4.8vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .card-bio {
+    margin: 0 0 1.65rem;
+    max-width: 60ch;
+    font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 1.85rem;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fact-item {
+    padding: 0.95rem 1.25rem 1rem 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fact-item:nth-child(2n) {
+    padding-left: 1.25rem;
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .fact-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .fact-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .fact-value {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .fact-link {
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 150ms ease;
+  }
+
+  .fact-link:hover {
+    color: var(--accent);
+  }
+
+  .ext-arrow {
+    font-size: 0.8em;
+    color: var(--ink-muted);
+  }
+
+  .fact-link:hover .ext-arrow {
+    color: var(--accent);
+  }
+
+  .card-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .card-figure {
+    margin: 0;
+  }
+
+  .portrait-frame {
+    border: 1px solid var(--rule);
+    background-color: var(--bg-subtle);
+    overflow: hidden;
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  @media (max-width: 960px) {
+    .card-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(210px, 0.7fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card-figure {
+      order: -1;
+      max-width: 240px;
+    }
+
+    .facts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .fact-item {
+      padding: 0.85rem 0 !important;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fact-item:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

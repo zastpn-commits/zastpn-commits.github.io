@@ -11,11 +11,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Степан Золотар — правник, управлінець, громадський діяч',
   description = 'Особистий сайт Степана Золотаря. Нормотворчість, побудова юридичних служб, державні політики та інституції, громадська діяльність у Фундації Регіональних Ініціатив.',
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://zolotar.team');
@@ -28,6 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://zolotar.
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/Zakon-Bold.otf" as="font" type="font/otf" crossorigin />
