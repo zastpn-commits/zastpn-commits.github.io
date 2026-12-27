@@ -1,0 +1,362 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="projects" class="section">
+  <div class="container section-grid">
+    <div class="section-header">
+      <span class="section-index">03</span>
+      <h2 class="section-title">Проєкти</h2>
+      <p class="section-subtitle">
+        Ключові трансформаційні кейси, цифрові ініціативи та розроблені нормативно-правові акти.
+      </p>
+    </div>
+
+    <div class="projects-body">
+      <div class="proj-group">
+        <h3 class="group-label mono">Вибрані проєкти</h3>
+        <div class="featured-grid">
+          {profile.featuredProjects.map((project) => (
+            <article class="project-card">
+              <div class="project-meta mono">
+                <span class="project-period">{project.period}</span>
+                <span class="project-cat">{project.category}</span>
+              </div>
+              <h4 class="project-title">
+                <a
+                  href={project.url}
+                  class="entity-link"
+                  target={project.external ? '_blank' : undefined}
+                  rel={project.external ? 'noopener noreferrer' : undefined}
+                >
+                  {project.title}{' '}
+                  <span class="ext-arrow" aria-hidden="true">
+                    {project.external ? '↗' : '→'}
+                  </span>
+                </a>
+              </h4>
+              {project.organization && (
+                <p class="project-org">{project.organization}</p>
+              )}
+              <p class="project-desc">{project.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="proj-group">
+        <h3 class="group-label mono">Розроблені нормативно-правові акти</h3>
+
+        <div class="acts-tabs" role="tablist" aria-label="Категорії нормативно-правових актів">
+          {profile.developedActs.map((group, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['tab-btn', { active: idx === 0 }]}
+              id={`tab-${group.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${group.id}`}
+              data-tab-target={group.id}
+            >
+              <span>{group.label}</span>
+              <span class="tab-count mono">{group.items.length}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="acts-panels">
+          {profile.developedActs.map((group, idx) => (
+            <div
+              role="tabpanel"
+              id={`panel-${group.id}`}
+              aria-labelledby={`tab-${group.id}`}
+              class="acts-panel"
+              hidden={idx !== 0}
+              data-tab-panel={group.id}
+            >
+              <ul class="acts-list">
+                {group.items.map((act) => (
+                  <li class="act-item">
+                    <a
+                      href={act.url}
+                      class="act-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <div class="act-meta mono">
+                        <span class="act-number">{act.number}</span>
+                        {act.date && <span class="act-date">{act.date}</span>}
+                      </div>
+                      <span class="act-title">{act.title}</span>
+                      <span class="act-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-tab-target]');
+  const tabPanels = document.querySelectorAll<HTMLElement>('[data-tab-panel]');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tabTarget;
+      tabButtons.forEach((b) => {
+        const isActive = b.dataset.tabTarget === target;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      tabPanels.forEach((p) => {
+        p.hidden = p.dataset.tabPanel !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .projects-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .group-label {
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.75rem 1.6rem 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .project-card:nth-child(2n) {
+    padding-left: 1.75rem;
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .project-period {
+    color: var(--ink-muted);
+  }
+
+  .project-cat {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .project-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .entity-link {
+    color: inherit;
+    transition: color 150ms ease;
+  }
+
+  .entity-link:hover {
+    color: var(--accent);
+  }
+
+  .ext-arrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.82em;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 150ms ease, transform 150ms ease;
+  }
+
+  .entity-link:hover .ext-arrow {
+    color: var(--accent);
+    transform: translate(1px, -1px);
+  }
+
+  .project-org {
+    margin: 0 0 0.65rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .project-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  /* Legal Acts Tabs */
+  .acts-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-top: 0.25rem;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.95rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-count {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .tab-btn.active .tab-count {
+    color: var(--accent);
+  }
+
+  .acts-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .act-item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .act-link {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr) 22px;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    padding-inline: 0.5rem;
+    margin-inline: -0.5rem;
+    transition: background-color 150ms ease;
+  }
+
+  .act-link:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .act-link:hover .act-title,
+  .act-link:hover .act-arrow {
+    color: var(--accent);
+  }
+
+  .act-link:hover .act-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .act-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.76rem;
+  }
+
+  .act-number {
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .act-date {
+    color: var(--ink-muted);
+  }
+
+  .act-title {
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: var(--ink);
+    transition: color 150ms ease;
+  }
+
+  .act-arrow {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    justify-self: end;
+    transition: color 150ms ease, transform 150ms ease;
+  }
+
+  @media (max-width: 720px) {
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card {
+      padding: 1.35rem 0 !important;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project-card:last-child {
+      border-bottom: none;
+    }
+
+    .act-link {
+      grid-template-columns: minmax(0, 1fr) 20px;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .act-meta {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      gap: 0.65rem;
+    }
+  }
+</style>

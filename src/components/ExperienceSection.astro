@@ -37,13 +37,35 @@ import { profile } from '../data/profile';
                   </h4>
                   {job.context && <span class="org-context">{job.context}</span>}
                 </div>
-                <p class="role-title">{job.role}</p>
-                {job.highlights && job.highlights.length > 0 && (
-                  <ul class="role-highlights">
-                    {job.highlights.map((item) => (
-                      <li>{item}</li>
+                {job.roles && job.roles.length > 0 ? (
+                  <div class="role-progression">
+                    {job.roles.map((r) => (
+                      <div class="role-step">
+                        <div class="role-step-header">
+                          <span class="role-title">{r.title}</span>
+                          <span class="role-step-period mono">{r.period}</span>
+                        </div>
+                        {r.highlights && r.highlights.length > 0 && (
+                          <ul class="role-highlights">
+                            {r.highlights.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+                ) : (
+                  <>
+                    {job.role && <p class="role-title">{job.role}</p>}
+                    {job.highlights && job.highlights.length > 0 && (
+                      <ul class="role-highlights">
+                        {job.highlights.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
                 )}
               </div>
             </article>
@@ -59,7 +81,20 @@ import { profile } from '../data/profile';
               <div class="timeline-period mono">{item.period}</div>
               <div class="timeline-content">
                 <h4 class="org-name">{item.organization}</h4>
-                <p class="role-title">{item.role}</p>
+                {item.roles && item.roles.length > 0 ? (
+                  <div class="role-progression">
+                    {item.roles.map((r) => (
+                      <div class="role-step">
+                        <div class="role-step-header">
+                          <span class="role-title">{r.title}</span>
+                          <span class="role-step-period mono">{r.period}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  item.role && <p class="role-title">{item.role}</p>
+                )}
                 {item.details && <p class="role-details">{item.details}</p>}
                 {item.relatedLink && (
                   <p class="role-details">
@@ -219,6 +254,47 @@ import { profile } from '../data/profile';
     font-size: 0.93rem;
     font-weight: 600;
     color: var(--accent);
+  }
+
+  .role-progression {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+  }
+
+  .role-step {
+    position: relative;
+  }
+
+  .role-step::before {
+    content: '';
+    position: absolute;
+    left: calc(-1rem - 4px);
+    top: 0.45rem;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+  }
+
+  .role-step-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .role-step-header .role-title {
+    margin: 0;
+  }
+
+  .role-step-period {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
   }
 
   .role-details {
