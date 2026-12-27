@@ -16,20 +16,21 @@ function run(cmd, args, opts = {}) {
   });
 }
 
-function hasGitChanges(cwd = root) {
-  const out = execFileSync('git', ['status', '--porcelain'], {
-    cwd,
-    encoding: 'utf8',
-  }).trim();
-  return out.length > 0;
+function hasStagedChanges(cwd = root) {
+  try {
+    execFileSync('git', ['diff', '--cached', '--quiet'], { cwd });
+    return false;
+  } catch {
+    return true;
+  }
 }
 
 // 1. Build Astro static site
 run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build']);
 
 // 2. Commit source changes on main (if any)
-if (hasGitChanges(root)) {
-  run('git', ['add', '-A']);
+run('git', ['add', '-A']);
+if (hasStagedChanges(root)) {
   run('git', ['commit', '-m', commitMsg]);
 }
 
@@ -48,8 +49,8 @@ try {
     cpSync(join(distDir, '.nojekyll'), join(wt, '.nojekyll'));
   }
 
-  if (hasGitChanges(wt)) {
-    run('git', ['add', '-A'], { cwd: wt });
+  run('git', ['add', '-A'], { cwd: wt });
+  if (hasStagedChanges(wt)) {
     run('git', ['commit', '-m', `Deploy: ${commitMsg}`], { cwd: wt });
   }
 } finally {
