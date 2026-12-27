@@ -5,7 +5,6 @@ import { profile } from '../data/profile';
 <section id="about" class="section">
   <div class="container section-grid">
     <div class="section-header">
-      <span class="section-index">01</span>
       <h2 class="section-title">Про мене</h2>
       <p class="section-subtitle">
         Системний підхід до права, політик і команд у державному та громадському секторах.
@@ -22,9 +21,8 @@ import { profile } from '../data/profile';
       <div class="competencies-block">
         <h3 class="group-label mono">Ключові навички</h3>
         <div class="competencies">
-          {profile.competencies.map((comp, idx) => (
+          {profile.competencies.map((comp) => (
             <div class="comp-card">
-              <span class="comp-num mono">01.{idx + 1}</span>
               <h4 class="comp-title">{comp.title}</h4>
               <ul class="comp-list">
                 {comp.items.map((item) => (
