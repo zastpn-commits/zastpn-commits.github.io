@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "node scripts/deploy.mjs",
+    "sync-ds": "node scripts/sync-ds.mjs",
     "astro": "astro"
   },
   "dependencies": {

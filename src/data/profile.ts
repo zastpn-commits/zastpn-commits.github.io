@@ -399,6 +399,15 @@ export const profile = {
       ],
     },
     {
+      period: 'zolotar.team/ds/',
+      category: 'Аналітика',
+      title: 'Трекер державних секретарів',
+      url: '/ds/',
+      external: false,
+      description:
+        'Інтерактивний дашборд призначень і звільнень державних секретарів міністерств України та СКМУ з 2016 року з автоматичним оновленням із відкритих даних Верховної Ради України.',
+    },
+    {
       period: 'zolotar.team/fri-code/',
       category: 'Цифровий проєкт',
       title: 'Кодекс ФРІ',
@@ -740,6 +749,11 @@ export const profile = {
     },
   ] satisfies PublicationGroup[],
   subprojects: [
+    {
+      name: 'Трекер ДС',
+      url: '/ds/',
+      description: 'Інтерактивний трекер призначень і звільнень державних секретарів міністерств України (2016–2026)',
+    },
     {
       name: 'Кодекс ФРІ',
       url: '/fri-code/',
