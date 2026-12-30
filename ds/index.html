@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Трекер державних секретарів міністерств України — zolotar.team</title><meta name="description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><link rel="canonical" href="https://zolotar.team/ds/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" href="/fonts/Zakon-Bold.otf" as="font" type="font/otf" crossorigin><meta name="theme-color" content="#FFFFFF"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:url" content="https://zolotar.team/ds/"><meta property="og:title" content="Трекер державних секретарів міністерств України — zolotar.team"><meta property="og:description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><meta property="og:site_name" content="zolotar.team"><!-- Twitter / X --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Трекер державних секретарів міністерств України — zolotar.team"><meta name="twitter:description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><link rel="stylesheet" href="/_astro/cv.Dp8mbWwS.css">
-<link rel="stylesheet" href="/_astro/ds.CdaBCnPg.css"></head> <body> <a href="#main-content" class="skip-link">Перейти до змісту</a>  <header class="ds-header"> <div class="container ds-header-inner"> <div class="header-left"> <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a> <span class="header-sep mono" aria-hidden="true">/</span> <span class="header-crumb">Трекер державних секретарів</span> </div> <div class="header-controls"> <div class="scope-switch" role="group" aria-label="Охоплення даних"> <button type="button" class="scope-btn" data-scope="all" aria-pressed="true">
+<link rel="stylesheet" href="/_astro/ds.COgMaFBk.css"></head> <body> <a href="#main-content" class="skip-link">Перейти до змісту</a>  <header class="ds-header"> <div class="container ds-header-inner"> <div class="header-left"> <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a> <span class="header-sep mono" aria-hidden="true">/</span> <span class="header-crumb">Трекер державних секретарів</span> </div> <div class="header-controls"> <div class="scope-switch" role="group" aria-label="Охоплення даних"> <button type="button" class="scope-btn" data-scope="all" aria-pressed="true">
 Усі (з СКМУ)
 </button> <button type="button" class="scope-btn" data-scope="ministry" aria-pressed="false">
 Лише ДС міністерств
@@ -719,6 +719,7 @@ CC BY 4.0
         });
 
         const tbody = document.getElementById('registry-tbody');
+        table.classList.toggle('is-people-view', state.regView === 'people');
 
         if (state.regView === 'people') {
           const byPerson = new Map();
@@ -741,75 +742,61 @@ CC BY 4.0
           tbody.innerHTML = groups
             .map(({ first, last, pTerms, totalY, totalDays }) => {
               const fiveBadge = totalY >= 4.98 ? `<span class="badge badge-five mono">5+ р.</span>` : '';
-              const termWord = pTerms.length >= 2 && pTerms.length <= 4 ? 'каденції' : 'каденцій';
-              const multiBadge = pTerms.length > 1 ? `<span class="badge badge-count mono">${pTerms.length} ${termWord}</span>` : '';
+              const multiTotal = pTerms.length > 1
+                ? `<div class="person-total mono">Разом: ${fmtDuration(totalDays)}</div>`
+                : '';
               const priorLine = first.priorApparatus ? `<div class="cell-prior">${escapeHtml(first.priorApparatus)}</div>` : '';
 
-              const rolesHtml = pTerms
-                .map((t) => `
-                  <div class="group-role-item">
-                    <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
-                    <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
-                  </div>
-                `)
+              const careerRowsHtml = pTerms
+                .map((t) => {
+                  const regimeHtml = t.regime === 'competition'
+                    ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
+                    : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+                  const groundHtml = t.isActive
+                    ? '<span class="status-active">На посаді</span>'
+                    : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
+                  const acts = [];
+                  if (t.appointNreg) {
+                    acts.push(`<a href="${actUrl(t.appointNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про призначення" aria-label="Акт про призначення ${escapeHtml(t.appointNreg)}">${escapeHtml(t.appointNreg)} ↗</a>`);
+                  }
+                  if (t.dismissNreg) {
+                    acts.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про звільнення" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
+                  }
+                  return `
+                    <div class="career-row">
+                      <div class="cr-role">
+                        <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
+                        <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
+                      </div>
+                      <div class="cr-period mono">
+                        <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
+                      </div>
+                      <div class="cr-dur mono">${fmtDuration(t.days)}</div>
+                      <div class="cr-regime">${regimeHtml}</div>
+                      <div class="cr-ground">
+                        ${groundHtml}
+                        ${t.note ? `<div class="cell-note">${escapeHtml(t.note)}</div>` : ''}
+                      </div>
+                      <div class="cr-acts">${acts.length ? acts.join('') : '—'}</div>
+                    </div>
+                  `;
+                })
                 .join('');
 
-              const periodsHtml = pTerms
-                .map((t) => `
-                  <div class="group-period-item">
-                    <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
-                  </div>
-                `)
-                .join('');
-
-              const uniqueRegimes = [...new Set(pTerms.map((t) => t.regime))];
-              const regimesHtml = uniqueRegimes
-                .map((r) =>
-                  r === 'competition'
-                    ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[r])}</span>`
-                    : `<span class="badge badge-${r}">${escapeHtml(REGIME_LABELS[r] || r)}</span>`
-                )
-                .join('');
-
-              const hasActive = pTerms.some((t) => t.isActive);
-              const groundText = hasActive
-                ? '<span class="status-active">На посаді</span>'
-                : `<span class="ground-text${last.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[last.dismissalGround] || last.dismissalGround || '—')}</span>`;
-              const notes = [...new Set(pTerms.map((t) => t.combinedNote).filter(Boolean))];
-              const noteLine = notes.length ? `<div class="cell-note">${escapeHtml(notes.join(' '))}</div>` : '';
-
-              const actLinks = [];
-              for (const t of pTerms) {
-                if (t.appointNreg) {
-                  actLinks.push(`<a href="${actUrl(t.appointNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Призначення (${escapeHtml(t.ministryShort)})" aria-label="Акт про призначення ${escapeHtml(t.appointNreg)}">${escapeHtml(t.appointNreg)} ↗</a>`);
-                }
-                if (t.dismissNreg) {
-                  actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Звільнення (${escapeHtml(t.ministryShort)})" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
-                }
-              }
+              const personNoteHtml = first.personNote
+                ? `<div class="person-note-row">${escapeHtml(first.personNote)}</div>`
+                : '';
 
               return `
-                <tr>
-                  <th scope="row" data-value="${escapeHtml(first.fullName)}">
-                    <div class="cell-person">${escapeHtml(first.fullName)} ${fiveBadge} ${multiBadge}</div>
+                <tr class="people-row${pTerms.length > 1 ? ' is-multi' : ''}" data-sort-0="${escapeHtml(first.fullName)}" data-sort-1="${escapeHtml(last.ministryShort)}" data-sort-2="${last.startDate}" data-sort-3="${totalDays}">
+                  <th scope="row" class="people-th">
+                    <div class="cell-person">${escapeHtml(first.fullName)} ${fiveBadge}</div>
+                    ${multiTotal}
                     ${priorLine}
                   </th>
-                  <td data-value="${escapeHtml(last.ministryShort)}">
-                    <div class="group-stack">${rolesHtml}</div>
-                  </td>
-                  <td data-value="${last.startDate}" class="mono cell-period">
-                    <div class="group-stack">${periodsHtml}</div>
-                  </td>
-                  <td data-value="${totalDays}" class="mono cell-dur">
-                    ${fmtDuration(totalDays)}
-                  </td>
-                  <td><div class="group-regimes">${regimesHtml}</div></td>
-                  <td>
-                    ${groundText}
-                    ${noteLine}
-                  </td>
-                  <td class="cell-acts">
-                    ${actLinks.length ? `<div class="cell-acts-list">${actLinks.join('')}</div>` : '—'}
+                  <td colspan="6" class="cell-career-wrap">
+                    <div class="career-list">${careerRowsHtml}</div>
+                    ${personNoteHtml}
                   </td>
                 </tr>
               `;
@@ -887,9 +874,14 @@ CC BY 4.0
         const type = th.dataset.type || 'text';
         const factor = direction === 'ascending' ? 1 : -1;
         const rows = [...tbody.rows];
+        const isPeople = table.classList.contains('is-people-view');
         rows.sort((a, b) => {
-          const av = a.cells[colIndex].dataset.value ?? a.cells[colIndex].textContent.trim();
-          const bv = b.cells[colIndex].dataset.value ?? b.cells[colIndex].textContent.trim();
+          const av = isPeople
+            ? (a.dataset[`sort${colIndex}`] ?? '')
+            : (a.cells[colIndex].dataset.value ?? a.cells[colIndex].textContent.trim());
+          const bv = isPeople
+            ? (b.dataset[`sort${colIndex}`] ?? '')
+            : (b.cells[colIndex].dataset.value ?? b.cells[colIndex].textContent.trim());
           return factor * (type === 'number' ? Number(av) - Number(bv) : collator.compare(av, bv));
         });
         for (const r of rows) {
