@@ -203,9 +203,6 @@ import Footer from '../components/Footer.astro';
   }
 
   .card-title-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
     transition: color 150ms ease;
   }
 
@@ -216,7 +213,9 @@ import Footer from '../components/Footer.astro';
   .card-arrow {
     font-family: var(--font-sans);
     font-size: 0.8em;
+    margin-left: 0.25rem;
     color: var(--ink-muted);
+    white-space: nowrap;
   }
 
   .card-title-link:hover .card-arrow {

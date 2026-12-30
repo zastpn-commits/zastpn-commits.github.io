@@ -378,12 +378,30 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         </div>
       </section>
 
-      <!-- Methodology -->
-      <section class="method-section">
-        <h2 class="method-title">Методологія та джерела</h2>
-        <p class="method-text">
-          Базу сформовано на основі авторської вибірки за 2016–2024 роки та доповнено через офіційний портал відкритих даних Верховної Ради України (<a href="https://data.rada.gov.ua/open/main/api/page3" target="_blank" rel="noopener noreferrer" class="method-link">data.rada.gov.ua ↗</a>). Дані оновлюються автоматично раз на тиждень. Тимчасове покладення виконання обов’язків (т.в.о.) державних секретарів не включається до обліку посад; перейменовані й реорганізовані міністерства згруповано за інституційними лініями. Повторне призначення тієї самої особи не рахується як звільнення в статистиці підстав та індексі залежності від міністра.
-        </p>
+      <!-- Description / Methodology / Why -->
+      <section class="method-section" aria-label="Про трекер">
+        <div class="method-grid">
+          <div class="method-col">
+            <h2 class="method-title">Опис</h2>
+            <p class="method-text">
+              Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України й Секретаріату КМУ з 2016 по 2026 рік. Містить індекс залежності від міністра, хронологічну шкалу перетинів із міністрами, статистику підстав звільнення й способів призначення та прямі посилання на акти КМУ.
+            </p>
+          </div>
+
+          <div class="method-col">
+            <h2 class="method-title">Методологія</h2>
+            <p class="method-text">
+              Базу сформовано на основі авторської вибірки за 2016–2024 роки та доповнено через офіційний портал відкритих даних Верховної Ради України (<a href="https://data.rada.gov.ua/open/main/api/page3" target="_blank" rel="noopener noreferrer" class="method-link">data.rada.gov.ua ↗</a>). Дані оновлюються автоматично раз на тиждень. Т.в.о. державних секретарів не включаються до обліку посад; перейменовані й реорганізовані міністерства згруповано за інституційними лініями. Повторне призначення тієї самої особи не рахується як звільнення в статистиці підстав та індексі залежності від міністра.
+            </p>
+          </div>
+
+          <div class="method-col">
+            <h2 class="method-title">Навіщо це зроблено</h2>
+            <p class="method-text">
+              Інститут державних секретарів у 2016 році задумували як неполітичну опору міністерств на п’ять років. Я зібрав таблицю для себе, щоб перевірити, як воно працює насправді, — а коли накопичилося десять років даних, перетворив її на відкритий трекер. Більше про мене — на <a href="/" class="method-link">zolotar.team</a>.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -3013,16 +3031,22 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     }
   }
 
-  /* Methodology */
+  /* Description / Methodology / Why */
   .method-section {
     margin-top: 2.5rem;
-    padding-top: 1.5rem;
+    padding-top: 1.75rem;
     border-top: 1px solid var(--rule);
   }
 
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 2.25rem;
+  }
+
   .method-title {
-    margin: 0 0 0.45rem;
-    font-size: 0.84rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--ink);
   }
@@ -3030,15 +3054,21 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   .method-text {
     margin: 0;
     font-size: 0.84rem;
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--ink-muted);
-    max-width: 82ch;
   }
 
   .method-link {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .method-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
   }
 
   /* Responsive page breakpoints */
