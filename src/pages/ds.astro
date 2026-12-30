@@ -52,7 +52,13 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
       <!-- Intro + KPIs -->
       <section class="ds-hero">
         <div class="hero-copy">
-          <h1 class="page-title">Трекер державних секретарів</h1>
+          <h1 class="page-title">
+            <svg class="ua-flag" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" focusable="false">
+              <rect width="18" height="6" fill="#2b6cb0" />
+              <rect y="6" width="18" height="6" fill="#e5c14b" />
+            </svg>
+            <span>Трекер державних секретарів</span>
+          </h1>
           <p class="page-subtitle">
             Хронологія призначень, звільнень і перетину з міністрами для державних секретарів (2016–2026) на основі авторського датасету та відкритих даних Верховної Ради України.
           </p>
@@ -397,18 +403,18 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
       };
 
       const GROUND_COLORS = {
-        art_87_1: '#b91c1c',
-        transfer: '#0047ab',
-        agreement: '#334155',
-        voluntary: '#475569',
-        term_end: '#0f766e',
-        negative_eval: '#b45309',
-        disciplinary: '#991b1b',
-        health: '#64748b',
-        age_65: '#0369a1',
-        military_service: '#4338ca',
-        reorg: '#6d28d9',
-        other: '#94a3b8',
+        art_87_1: '#a65a52',
+        transfer: '#3563a8',
+        agreement: '#5a6577',
+        voluntary: '#737f91',
+        term_end: '#4b7a72',
+        negative_eval: '#a8824b',
+        disciplinary: '#8a4e48',
+        health: '#8a94a3',
+        age_65: '#4e7996',
+        military_service: '#56638a',
+        reorg: '#756b8a',
+        other: '#a3aab5',
       };
 
       let state = {
@@ -1482,12 +1488,24 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .page-title {
     margin: 0 0 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     font-family: var(--font-display);
     font-size: clamp(2rem, 4vw, 3.05rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
     color: var(--ink);
+  }
+
+  .ua-flag {
+    width: 24px;
+    height: 16px;
+    flex-shrink: 0;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px rgba(17, 19, 24, 0.12);
+    transform: translateY(-0.04em);
   }
 
   .page-subtitle {
@@ -1684,31 +1702,31 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .leg-min {
-    background-color: #2b313f;
+    background-color: #3f4756;
   }
 
   .leg-acting {
-    background-color: #94a3b8;
-    border: 1px dashed #334155;
+    background-color: #cbd5e1;
+    border: 1px dashed #64748b;
   }
 
   .leg-ds-comp {
-    background-color: #0047ab;
+    background-color: #3563a8;
   }
 
   .leg-ds-quar {
-    background-color: #4f75c2;
+    background-color: #84a0c6;
   }
 
   .leg-ds-ml {
-    background-color: #1e3a8a;
+    background-color: #234173;
   }
 
   .leg-tick {
     display: inline-block;
     width: 3px;
     height: 12px;
-    background-color: #b91c1c;
+    background-color: #a65a52;
   }
 
   .timeline-controls {
@@ -1996,40 +2014,40 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .tl-bar-min {
-    background-color: #2b313f;
+    background-color: #3f4756;
   }
 
   .tl-bar-min.is-alt {
-    background-color: #495267;
+    background-color: #5b6577;
   }
 
   .tl-bar-min.is-acting {
-    background-color: #cbd5e1;
-    border: 1px dashed #475569;
+    background-color: #dde3ec;
+    border: 1px dashed #64748b;
   }
 
   .tl-bar-min.is-acting .tl-bar-txt {
-    color: #1e293b;
+    color: #334155;
   }
 
   .tl-bar-ds {
-    background-color: #0047ab;
+    background-color: #3563a8;
   }
 
   .tl-bar-ds.is-alt {
-    background-color: #0b5ed7;
+    background-color: #4b79ba;
   }
 
   .tl-bar-ds.is-quar {
-    background-color: #4f75c2;
+    background-color: #84a0c6;
   }
 
   .tl-bar-ds.is-quar.is-alt {
-    background-color: #6085ce;
+    background-color: #96b0d2;
   }
 
   .tl-bar-ds.is-ml {
-    background-color: #1e3a8a;
+    background-color: #234173;
   }
 
   .tl-bar-ds.is-dim {
@@ -2042,7 +2060,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     top: 0;
     bottom: 0;
     width: 3px;
-    background-color: #dc2626;
+    background-color: #a65a52;
   }
 
   .tl-inspector {
@@ -2281,15 +2299,15 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .seg-comp {
-    background-color: #0047ab;
+    background-color: #3563a8;
   }
 
   .seg-quar {
-    background-color: #4f75c2;
+    background-color: #84a0c6;
   }
 
   .seg-ml {
-    background-color: #1e3a8a;
+    background-color: #234173;
   }
 
   .year-label {
@@ -2391,11 +2409,11 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   .rank-fill {
     display: block;
     height: 100%;
-    background-color: var(--accent);
+    background-color: #3563a8;
   }
 
   .rank-fill.is-full {
-    background-color: #0f766e;
+    background-color: #4b7a72;
   }
 
   .rank-stat {
@@ -2610,25 +2628,25 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .badge-martial_law {
-    background-color: #e0e7ff;
-    color: #1e3a8a;
-    border-color: #a5b4fc;
+    background-color: #eef2f8;
+    color: #234173;
+    border-color: #cbd6e8;
   }
 
   .badge-five {
-    background-color: #ecfdf5;
-    color: #065f46;
-    border-color: #a7f3d0;
+    background-color: #eff5f3;
+    color: #2f6b5d;
+    border-color: #c9dcd6;
     font-size: 0.64rem;
   }
 
   .status-active {
-    color: #065f46;
+    color: #2f6b5d;
     font-weight: 600;
   }
 
   .ground-text.is-871 {
-    color: #b91c1c;
+    color: #8f4840;
     font-weight: 600;
   }
 
