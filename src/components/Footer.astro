@@ -21,17 +21,14 @@ import { profile } from '../data/profile';
     </div>
 
     <div class="footer-projects">
-      <span class="footer-label mono">Підпроєкти на домені:</span>
-      {profile.subprojects.map((project) => (
-        <a
-          href={project.url}
-          class="footer-project-link"
-          title={project.description}
-        >
-          <span>{project.name}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      ))}
+      <a
+        href="/projects/"
+        class="footer-project-link"
+        title="Окремі проєкти на домені zolotar.team"
+      >
+        <span>Проєкти</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </footer>

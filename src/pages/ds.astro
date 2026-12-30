@@ -194,7 +194,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             <span class="ctrl-label">Спосіб</span>
             <select id="reg-regime" class="ctrl-select">
               <option value="all">Усі способи</option>
-              <option value="competition">Конкурс / повторно</option>
+              <option value="competition">Конкурс</option>
+              <option value="reappointment">Повторно</option>
+              <option value="transfer">Переведення</option>
               <option value="quarantine">Карантин</option>
               <option value="martial_law">Воєнний стан</option>
             </select>
@@ -274,7 +276,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           <div class="timeline-legend">
             <span class="leg-item"><i class="leg-swatch leg-min"></i>Міністр</span>
             <span class="leg-item"><i class="leg-swatch leg-acting"></i>т.в.о.</span>
-            <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>ДС (конкурс / переведення)</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-reapp"></i>Повторно</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-trans"></i>Переведення</span>
             <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
             <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
             <span class="leg-item"><i class="leg-tick"></i>ст. 87-1</span>
@@ -364,7 +368,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             </div>
             <div class="stacked-years" id="regimes-chart"></div>
             <div class="chart-inline-legend">
-              <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс / повторно</span>
+              <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс</span>
+              <span class="leg-item"><i class="leg-swatch leg-ds-reapp"></i>Повторно</span>
+              <span class="leg-item"><i class="leg-swatch leg-ds-trans"></i>Переведення</span>
               <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
               <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
             </div>
@@ -400,7 +406,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
       const TL_END_MS = Math.max(Date.parse(TODAY_ISO + 'T00:00:00Z') + 86400000 * 30, Date.parse('2027-01-31T00:00:00Z'));
 
       const REGIME_LABELS = {
-        competition: 'Конкурс / повторно',
+        competition: 'Конкурс',
+        reappointment: 'Повторно',
+        transfer: 'Переведення',
         quarantine: 'Карантин',
         martial_law: 'Воєнний стан',
       };
@@ -600,6 +608,8 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         const mlCount = countableAppointments.filter((t) => t.regime === 'martial_law').length;
         const qCount = countableAppointments.filter((t) => t.regime === 'quarantine').length;
         const cCount = countableAppointments.filter((t) => t.regime === 'competition').length;
+        const rCount = countableAppointments.filter((t) => t.regime === 'reappointment').length;
+        const trCount = countableAppointments.filter((t) => t.regime === 'transfer').length;
         const nonCompPct = countableAppointments.length ? ((mlCount + qCount) / countableAppointments.length) * 100 : 0;
 
         const activeMl = activeTerms.filter((t) => t.regime === 'martial_law').length;
@@ -618,7 +628,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         document.getElementById('kpi-full-sub').textContent = 'Досягли сукупно 5+ років';
 
         document.getElementById('kpi-noncomp-pct').textContent = `${Math.round(nonCompPct)}%`;
-        document.getElementById('kpi-noncomp-sub').textContent = `ВС ${mlCount}, карантин ${qCount}, конкурс ${cCount}`;
+        document.getElementById('kpi-noncomp-sub').textContent = `ВС ${mlCount}, карантин ${qCount}, конкурс ${cCount}, повторно ${rCount}, переведень ${trCount}`;
 
         document.getElementById('kpi-active-count').textContent = String(activeTerms.length);
         document.getElementById('kpi-active-pct').textContent = `${Math.round(activeMlPct)}% ВС`;
@@ -735,12 +745,13 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         for (let y = 2016; y <= 2026; y++) years.push(y);
         const countable = terms.filter((t) => !(t.days <= 2 && t.dismissalGround === 'transfer'));
 
-        const byYear = new Map(years.map((y) => [y, { competition: 0, quarantine: 0, martial_law: 0, total: 0 }]));
+        const byYear = new Map(years.map((y) => [y, { competition: 0, reappointment: 0, transfer: 0, quarantine: 0, martial_law: 0, total: 0 }]));
         for (const t of countable) {
           const y = Number(t.startDate.slice(0, 4));
           const bucket = byYear.get(y);
           if (!bucket) continue;
-          bucket[t.regime || 'competition']++;
+          const key = bucket[t.regime] !== undefined ? t.regime : 'competition';
+          bucket[key]++;
           bucket.total++;
         }
 
@@ -752,15 +763,19 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           .map((y) => {
             const b = byYear.get(y);
             const hComp = (b.competition / maxTotal) * 100;
+            const hReapp = (b.reappointment / maxTotal) * 100;
+            const hTrans = (b.transfer / maxTotal) * 100;
             const hQuar = (b.quarantine / maxTotal) * 100;
             const hMl = (b.martial_law / maxTotal) * 100;
-            const tip = `${y}: конкурс ${b.competition}, карантин ${b.quarantine}, воєнний стан ${b.martial_law}`;
+            const tip = `${y}: конкурс ${b.competition}, повторно ${b.reappointment}, переведення ${b.transfer}, карантин ${b.quarantine}, воєнний стан ${b.martial_law}`;
             return `
               <div class="year-col" title="${escapeHtml(tip)}">
                 <span class="year-total mono">${b.total || ''}</span>
                 <div class="year-stack">
                   ${b.martial_law ? `<div class="stack-seg seg-ml" style="height:${hMl.toFixed(1)}%"></div>` : ''}
                   ${b.quarantine ? `<div class="stack-seg seg-quar" style="height:${hQuar.toFixed(1)}%"></div>` : ''}
+                  ${b.transfer ? `<div class="stack-seg seg-trans" style="height:${hTrans.toFixed(1)}%"></div>` : ''}
+                  ${b.reappointment ? `<div class="stack-seg seg-reapp" style="height:${hReapp.toFixed(1)}%"></div>` : ''}
                   ${b.competition ? `<div class="stack-seg seg-comp" style="height:${hComp.toFixed(1)}%"></div>` : ''}
                 </div>
                 <span class="year-label mono">${String(y).slice(2)}</span>
@@ -942,7 +957,16 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                   const left = posPct(ts);
                   const width = Math.max(0.35, posPct(te) - left);
                   const alt = idx % 2 === 1 ? ' is-alt' : '';
-                  const regimeCls = t.regime === 'martial_law' ? ' is-ml' : t.regime === 'quarantine' ? ' is-quar' : '';
+                  const regimeCls =
+                    t.regime === 'martial_law'
+                      ? ' is-ml'
+                      : t.regime === 'quarantine'
+                        ? ' is-quar'
+                        : t.regime === 'reappointment'
+                          ? ' is-reapp'
+                          : t.regime === 'transfer'
+                            ? ' is-trans'
+                            : '';
                   const dimCls =
                     state.tlHighlightSpecial && t.regime !== 'martial_law' && t.dismissalGround !== 'art_87_1'
                       ? ' is-dim'
@@ -1409,7 +1433,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         const ministry = params.get('ministry');
         if (ministry) state.regMinistry = ministry;
         const regime = params.get('regime');
-        if (regime && ['all', 'competition', 'quarantine', 'martial_law'].includes(regime)) {
+        if (regime && ['all', 'competition', 'reappointment', 'transfer', 'quarantine', 'martial_law'].includes(regime)) {
           state.regRegime = regime;
           document.getElementById('reg-regime').value = regime;
         }
@@ -1847,6 +1871,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     background-color: #3563a8;
   }
 
+  .leg-ds-reapp {
+    background-color: #4b7a72;
+  }
+
+  .leg-ds-trans {
+    background-color: #5a6577;
+  }
+
   .leg-ds-quar {
     background-color: #84a0c6;
   }
@@ -2179,6 +2211,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     background-color: #96b0d2;
   }
 
+  .tl-bar-ds.is-reapp {
+    background-color: #4b7a72;
+  }
+
+  .tl-bar-ds.is-trans {
+    background-color: #5a6577;
+  }
+
   .tl-bar-ds.is-ml {
     background-color: #234173;
   }
@@ -2433,6 +2473,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .seg-comp {
     background-color: #3563a8;
+  }
+
+  .seg-reapp {
+    background-color: #4b7a72;
+  }
+
+  .seg-trans {
+    background-color: #5a6577;
   }
 
   .seg-quar {
@@ -2838,6 +2886,18 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     background-color: #f1f5f9;
     color: #334155;
     border-color: #cbd5e1;
+  }
+
+  .badge-reappointment {
+    background-color: #eff5f3;
+    color: #2f6b5d;
+    border-color: #c9dcd6;
+  }
+
+  .badge-transfer {
+    background-color: #f4f5f7;
+    color: #475569;
+    border-color: #d6dae2;
   }
 
   .badge-martial_law {
