@@ -217,6 +217,15 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             <caption id="registry-table-caption" class="sr-only">
               Повний реєстр призначень і звільнень державних секретарів міністерств України та СКМУ
             </caption>
+            <colgroup>
+              <col class="col-person" />
+              <col class="col-role" />
+              <col class="col-period" />
+              <col class="col-dur" />
+              <col class="col-regime" />
+              <col class="col-ground" />
+              <col class="col-acts" />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col" data-type="text">
@@ -245,7 +254,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                 </th>
                 <th scope="col" data-type="text">Спосіб</th>
                 <th scope="col" data-type="text">Підстава звільнення</th>
-                <th scope="col" data-type="text">Акти ВРУ</th>
+                <th scope="col" data-type="text">Акти КМУ</th>
               </tr>
             </thead>
             <tbody id="registry-tbody"></tbody>
@@ -259,7 +268,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           <div>
             <h2 id="timeline-heading" class="block-title">Міністри vs Держсекретарі</h2>
             <p class="block-desc">
-              Інтерактивна шкала 2016–2026 років за інституційними лініями міністерств. Натисни або наведи на смугу, щоб побачити точні дати, підставу звільнення та посилання на акт ВРУ.
+              Інтерактивна шкала 2016–2026 років за інституційними лініями міністерств. Натисни або наведи на смугу, щоб побачити точні дати, підставу звільнення та посилання на акт КМУ або ВРУ.
             </p>
           </div>
           <div class="timeline-legend">
@@ -2576,10 +2585,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .career-row {
     display: grid;
-    grid-template-columns: minmax(190px, 1.55fr) 152px 82px 120px minmax(140px, 1.1fr) 104px;
-    gap: 0.65rem 0.85rem;
+    grid-template-columns: minmax(0, 1fr) 164px 84px 128px 156px 112px;
+    gap: 0;
     align-items: start;
+  }
+
+  .career-row > div {
     padding: 0.65rem 0.7rem;
+    min-width: 0;
   }
 
   .career-row + .career-row {
@@ -2656,10 +2669,20 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .ds-table {
     width: 100%;
+    min-width: 980px;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 0.84rem;
   }
+
+  .col-person { width: 186px; }
+  .col-role { width: auto; }
+  .col-period { width: 164px; }
+  .col-dur { width: 84px; }
+  .col-regime { width: 128px; }
+  .col-ground { width: 156px; }
+  .col-acts { width: 112px; }
 
   .ds-table thead {
     position: sticky;
@@ -2863,6 +2886,13 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   /* Responsive stacked cards for narrow containers */
   @container (width < 820px) {
+    .ds-table {
+      min-width: 0;
+      table-layout: auto;
+    }
+    .ds-table colgroup {
+      display: none;
+    }
     .ds-table,
     .ds-table thead,
     .ds-table tbody,
@@ -2908,6 +2938,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
       grid-template-columns: 1fr;
       gap: 0.25rem;
       padding: 0.6rem 0;
+    }
+    .career-row > div {
+      padding: 0;
     }
     .cr-acts {
       flex-direction: row;
