@@ -1158,9 +1158,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
               const careerRowsHtml = pTerms
                 .map((t) => {
-                  const regimeHtml = t.regime === 'competition'
-                    ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
-                    : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+                  const regimeHtml = `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
                   const groundHtml = t.isActive
                     ? '<span class="status-active">На посаді</span>'
                     : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
@@ -1229,9 +1227,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             if (t.dismissNreg) {
               actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про звільнення" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
             }
-            const regimeBadge = t.regime === 'competition'
-              ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
-              : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+            const regimeBadge = `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
             const groundText = t.isActive
               ? '<span class="status-active">На посаді</span>'
               : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
@@ -2895,9 +2891,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .badge-competition {
-    background-color: var(--accent-soft);
-    color: var(--accent);
-    border-color: var(--accent-border);
+    background-color: #eef3f9;
+    color: #2c528c;
+    border-color: #cbd9ea;
   }
 
   .badge-quarantine {
