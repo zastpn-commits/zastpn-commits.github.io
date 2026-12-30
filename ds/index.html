@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Трекер державних секретарів міністерств України — zolotar.team</title><meta name="description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><link rel="canonical" href="https://zolotar.team/ds/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" href="/fonts/Zakon-Bold.otf" as="font" type="font/otf" crossorigin><meta name="theme-color" content="#FFFFFF"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:url" content="https://zolotar.team/ds/"><meta property="og:title" content="Трекер державних секретарів міністерств України — zolotar.team"><meta property="og:description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><meta property="og:site_name" content="zolotar.team"><!-- Twitter / X --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Трекер державних секретарів міністерств України — zolotar.team"><meta name="twitter:description" content="Інтерактивний дашборд і реєстр призначень та звільнень державних секретарів міністерств України і Секретаріату КМУ з 2016 по 2026 рік. Джерело — відкриті дані Верховної Ради України."><link rel="stylesheet" href="/_astro/cv.Dp8mbWwS.css">
-<link rel="stylesheet" href="/_astro/ds.Co-YQHcd.css"></head> <body> <a href="#main-content" class="skip-link">Перейти до змісту</a>  <header class="ds-header"> <div class="container ds-header-inner"> <div class="header-left"> <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a> <span class="header-sep mono" aria-hidden="true">/</span> <span class="header-crumb">Трекер державних секретарів</span> </div> <div class="header-controls"> <div class="scope-switch" role="group" aria-label="Охоплення даних"> <button type="button" class="scope-btn" data-scope="all" aria-pressed="true">
+<link rel="stylesheet" href="/_astro/ds.DUkPHcmH.css"></head> <body> <a href="#main-content" class="skip-link">Перейти до змісту</a>  <header class="ds-header"> <div class="container ds-header-inner"> <div class="header-left"> <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a> <span class="header-sep mono" aria-hidden="true">/</span> <span class="header-crumb">Трекер державних секретарів</span> </div> <div class="header-controls"> <div class="scope-switch" role="group" aria-label="Охоплення даних"> <button type="button" class="scope-btn" data-scope="all" aria-pressed="true">
 Усі (з СКМУ)
 </button> <button type="button" class="scope-btn" data-scope="ministry" aria-pressed="false">
 Лише ДС міністерств
@@ -771,9 +771,7 @@ CC BY 4.0
 
               const careerRowsHtml = pTerms
                 .map((t) => {
-                  const regimeHtml = t.regime === 'competition'
-                    ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
-                    : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+                  const regimeHtml = `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
                   const groundHtml = t.isActive
                     ? '<span class="status-active">На посаді</span>'
                     : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
@@ -842,9 +840,7 @@ CC BY 4.0
             if (t.dismissNreg) {
               actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про звільнення" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
             }
-            const regimeBadge = t.regime === 'competition'
-              ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
-              : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+            const regimeBadge = `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
             const groundText = t.isActive
               ? '<span class="status-active">На посаді</span>'
               : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
