@@ -106,7 +106,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
           <article class="kpi-card">
             <div class="kpi-head">
-              <h2 class="kpi-title">Чинні зараз</h2>
+              <h2 class="kpi-title">На посаді</h2>
               <span class="kpi-meta mono" id="kpi-active-pct">—</span>
             </div>
             <div class="kpi-value" id="kpi-active-count">—</div>
@@ -168,7 +168,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             <span class="ctrl-label">Статус</span>
             <select id="reg-status" class="ctrl-select">
               <option value="all">Усі</option>
-              <option value="active">Чинні</option>
+              <option value="active">На посаді</option>
               <option value="dismissed">Звільнені</option>
             </select>
           </label>
@@ -587,7 +587,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
         document.getElementById('kpi-scope-tag').textContent = state.scope === 'all' ? 'Усі + СКМУ' : 'Лише міністерства';
         document.getElementById('kpi-total-people').textContent = String(uniquePeople);
-        document.getElementById('kpi-total-sub').textContent = `${appointCount} призначень, ${activeTerms.length} чинних`;
+        document.getElementById('kpi-total-sub').textContent = `${appointCount} призначень, ${activeTerms.length} на посаді`;
 
         document.getElementById('kpi-median-tenure').textContent = pluralYears(medYears);
         document.getElementById('kpi-median-bar').style.width = `${Math.min(100, (medYears / 5) * 100)}%`;
@@ -937,7 +937,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                       end: t.endDate,
                       days: t.days,
                       regime: REGIME_LABELS[t.regime] || t.regime,
-                      ground: t.isActive ? 'Чинний на посаді' : (GROUND_LABELS[t.dismissalGround] || t.dismissalGround),
+                      ground: t.isActive ? 'На посаді' : (GROUND_LABELS[t.dismissalGround] || t.dismissalGround),
                       appointNreg: t.appointNreg || null,
                       dismissNreg: t.dismissNreg || null,
                       note: t.combinedNote || null,
@@ -1083,7 +1083,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
               ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
               : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
             const groundText = t.isActive
-              ? '<span class="status-active">Чинний зараз</span>'
+              ? '<span class="status-active">На посаді</span>'
               : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
             const noteLine = t.combinedNote ? `<div class="cell-note">${escapeHtml(t.combinedNote)}</div>` : '';
             const priorLine = t.priorApparatus ? `<div class="cell-prior">${escapeHtml(t.priorApparatus)}</div>` : '';
