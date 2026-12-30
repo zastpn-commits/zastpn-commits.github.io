@@ -1235,10 +1235,10 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         const isPeople = table.classList.contains('is-people-view');
         rows.sort((a, b) => {
           const av = isPeople
-            ? (a.dataset[`sort${colIndex}`] ?? '')
+            ? (a.getAttribute(`data-sort-${colIndex}`) ?? '')
             : (a.cells[colIndex].dataset.value ?? a.cells[colIndex].textContent.trim());
           const bv = isPeople
-            ? (b.dataset[`sort${colIndex}`] ?? '')
+            ? (b.getAttribute(`data-sort-${colIndex}`) ?? '')
             : (b.cells[colIndex].dataset.value ?? b.cells[colIndex].textContent.trim());
           return factor * (type === 'number' ? Number(av) - Number(bv) : collator.compare(av, bv));
         });
