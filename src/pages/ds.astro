@@ -152,11 +152,11 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           </div>
           <div class="registry-head-right">
             <div class="scope-switch" role="group" aria-label="Режим відображення реєстру">
-              <button type="button" class="scope-btn reg-view-btn" data-reg-view="terms" aria-pressed="true">
-                За каденціями
-              </button>
-              <button type="button" class="scope-btn reg-view-btn" data-reg-view="people" aria-pressed="false">
+              <button type="button" class="scope-btn reg-view-btn" data-reg-view="people" aria-pressed="true">
                 За людьми
+              </button>
+              <button type="button" class="scope-btn reg-view-btn" data-reg-view="terms" aria-pressed="false">
+                За каденціями
               </button>
             </div>
             <span class="registry-count mono" id="registry-count">—</span>
@@ -438,7 +438,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         regMinistry: 'all',
         regRegime: 'all',
         regGround: 'all',
-        regView: 'terms', // 'terms' | 'people'
+        regView: 'people', // 'people' | 'terms'
         sortCol: 2,
         sortDir: 'descending',
       };
@@ -1374,7 +1374,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         if (state.regMinistry !== 'all') params.set('ministry', state.regMinistry);
         if (state.regRegime !== 'all') params.set('regime', state.regRegime);
         if (state.regGround !== 'all') params.set('ground', state.regGround);
-        if (state.regView !== 'terms') params.set('view', state.regView);
+        if (state.regView !== 'people') params.set('view', state.regView);
         if (state.regSearch.trim()) params.set('q', state.regSearch.trim());
         const qs = params.toString();
         history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
