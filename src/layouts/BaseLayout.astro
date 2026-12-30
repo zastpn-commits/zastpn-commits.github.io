@@ -1,8 +1,4 @@
 ---
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
@@ -34,6 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://zolotar.
     <link rel="canonical" href={canonicalURL.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/Zakon-Bold.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/fonts/road-ui/RoadUI-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#FFFFFF" />
 
     <!-- Open Graph -->
