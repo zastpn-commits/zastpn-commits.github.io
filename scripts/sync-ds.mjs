@@ -158,6 +158,12 @@ function parseDismissalGround(text) {
     return 'health';
   }
   if (
+    lower.includes('відкликанням') && lower.includes('військової служби') ||
+    lower.includes('подальшого проходження військової служби')
+  ) {
+    return 'military_service';
+  }
+  if (
     lower.includes('65-річного віку') ||
     lower.includes('пункту 7 частини першої статті 83') ||
     lower.includes('пунктом 7 частини першої статті 83')

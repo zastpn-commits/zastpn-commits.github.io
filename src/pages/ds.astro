@@ -40,8 +40,8 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             Лише ДС міністерств
           </button>
         </div>
-        <span class="sync-pill mono" title="Дата останньої синхронізації з data.rada.gov.ua">
-          Оновлено {lastSyncedUa}
+        <span class="sync-pill" title="Дата останньої синхронізації з data.rada.gov.ua">
+          Оновлено <span class="mono">{lastSyncedUa}</span>
         </span>
       </div>
     </div>
@@ -54,7 +54,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         <div class="hero-copy">
           <h1 class="page-title">Трекер державних секретарів</h1>
           <p class="page-subtitle">
-            Інститут державних секретарів міністерств запроваджено у 2016 році як неполітичних керівників апарату зі строком призначення п’ять років. Нижче — повна хронологія призначень, звільнень, підстав і перетину з міністрами на основі авторського датасету та відкритих даних Верховної Ради України.
+            Хронологія призначень, звільнень і перетину з міністрами для державних секретарів (2016–2026) на основі авторського датасету та відкритих даних Верховної Ради України.
           </p>
         </div>
 
@@ -118,24 +118,21 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
         <div class="dep-grid">
           <article class="dep-card">
-            <span class="dep-label mono">Звільнені біля зміни міністра</span>
+            <span class="dep-label" title="Інтервал від −14 до +90 днів від дати зміни міністра">Звільнені біля зміни міністра</span>
             <div class="dep-value" id="dep-90d-pct">—</div>
             <p class="dep-note" id="dep-90d-sub">—</p>
-            <p class="dep-formula mono">інтервал від −14 до +90 днів від дати зміни міністра</p>
           </article>
 
           <article class="dep-card">
-            <span class="dep-label mono">Міністрів на одного ДС</span>
+            <span class="dep-label" title="Кількість окремих міністрів за період однієї каденції держсекретаря">Міністрів на одного ДС</span>
             <div class="dep-value" id="dep-ministers-avg">—</div>
             <p class="dep-note" id="dep-ministers-sub">—</p>
-            <p class="dep-formula mono">окремих міністрів за період однієї каденції ДС</p>
           </article>
 
           <article class="dep-card">
-            <span class="dep-label mono">Політичні та «тихі» звільнення</span>
+            <span class="dep-label" title="Частка звільнень за ст. 87-1, за угодою сторін та за власним бажанням (без переводів)">Політичні та «тихі» звільнення</span>
             <div class="dep-value" id="dep-political-pct">—</div>
             <p class="dep-note" id="dep-political-sub">—</p>
-            <p class="dep-formula mono">ст. 87-1 + угода сторін + власне бажання (без переводів)</p>
           </article>
         </div>
       </section>
@@ -161,7 +158,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
         <div class="timeline-controls">
           <label class="ctrl-field">
-            <span class="ctrl-label mono">Міністерство</span>
+            <span class="ctrl-label">Міністерство</span>
             <select id="tl-ministry-filter" class="ctrl-select">
               <option value="all">Усі органи</option>
             </select>
@@ -198,7 +195,6 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
               <h3 class="block-title-sm">Підстави звільнення</h3>
               <span class="chart-meta mono" id="grounds-total">—</span>
             </div>
-            <p class="chart-hint">Клікни на рядок, щоб відфільтрувати реєстр нижче.</p>
             <div class="hbar-list" id="grounds-chart"></div>
           </article>
 
@@ -207,7 +203,6 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
               <h3 class="block-title-sm">Режими призначень за роками</h3>
               <span class="chart-meta mono" id="regimes-total">—</span>
             </div>
-            <p class="chart-hint">Перехід від конкурсів до карантинних контрактів і призначень воєнного часу.</p>
             <div class="stacked-years" id="regimes-chart"></div>
             <div class="chart-inline-legend">
               <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс / повторно</span>
@@ -236,9 +231,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         </div>
 
         <div class="ranking-card">
-          <div class="ranking-axis mono" aria-hidden="true">
+          <div class="ranking-axis" aria-hidden="true">
             <span class="ranking-axis-label">Міністерство</span>
-            <div class="ranking-axis-scale">
+            <div class="ranking-axis-scale mono">
               <span>0</span>
               <span>1 р.</span>
               <span>2 р.</span>
@@ -246,7 +241,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
               <span>4 р.</span>
               <span>5 р.</span>
             </div>
-            <span class="ranking-axis-stat">Медіана · ДС</span>
+            <span class="ranking-axis-stat">Медіана, кількість ДС</span>
           </div>
           <div class="ranking-list" id="ranking-list"></div>
         </div>
@@ -264,7 +259,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
         <div class="filter-bar">
           <label class="ctrl-field ctrl-search">
-            <span class="ctrl-label mono">Пошук</span>
+            <span class="ctrl-label">Пошук</span>
             <input
               type="search"
               id="reg-search"
@@ -274,7 +269,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           </label>
 
           <label class="ctrl-field">
-            <span class="ctrl-label mono">Статус</span>
+            <span class="ctrl-label">Статус</span>
             <select id="reg-status" class="ctrl-select">
               <option value="all">Усі</option>
               <option value="active">Чинні</option>
@@ -283,14 +278,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           </label>
 
           <label class="ctrl-field">
-            <span class="ctrl-label mono">Орган</span>
+            <span class="ctrl-label">Орган</span>
             <select id="reg-ministry" class="ctrl-select">
               <option value="all">Усі органи</option>
             </select>
           </label>
 
           <label class="ctrl-field">
-            <span class="ctrl-label mono">Режим</span>
+            <span class="ctrl-label">Режим</span>
             <select id="reg-regime" class="ctrl-select">
               <option value="all">Усі режими</option>
               <option value="competition">Конкурс / повторно</option>
@@ -300,13 +295,13 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           </label>
 
           <label class="ctrl-field">
-            <span class="ctrl-label mono">Підстава звільнення</span>
+            <span class="ctrl-label">Підстава звільнення</span>
             <select id="reg-ground" class="ctrl-select">
               <option value="all">Усі підстави</option>
             </select>
           </label>
 
-          <button type="button" id="reg-reset" class="btn-reset mono">Скинути</button>
+          <button type="button" id="reg-reset" class="btn-reset">Скинути</button>
         </div>
 
         <p id="sort-status" class="sr-only" role="status"></p>
@@ -354,7 +349,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
       <!-- Methodology -->
       <section class="method-section">
-        <h2 class="method-title mono">Методологія та джерела</h2>
+        <h2 class="method-title">Методологія та джерела</h2>
         <p class="method-text">
           Базу сформовано на основі авторської вибірки за 2016–2024 роки та доповнено через офіційний портал відкритих даних Верховної Ради України (<a href="https://data.rada.gov.ua/open/main/api/page3" target="_blank" rel="noopener noreferrer" class="method-link">data.rada.gov.ua ↗</a>). Дані оновлюються автоматично раз на тиждень. Тимчасове покладення виконання обов’язків (т.в.о.) державних секретарів не включається до обліку посад; перейменовані й реорганізовані міністерства згруповано за інституційними лініями. Повторне призначення тієї самої особи не рахується як звільнення в статистиці підстав та індексі залежності від міністра.
         </p>
@@ -395,6 +390,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         disciplinary: 'Дисциплінарне стягнення',
         health: 'За станом здоров’я',
         age_65: 'Досягнення 65-річного віку',
+        military_service: 'Повернення на військову службу',
         reorg: 'Реорганізація / ліквідація',
         other: 'Інше',
         reappointed: 'Повторне призначення',
@@ -410,6 +406,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         disciplinary: '#991b1b',
         health: '#64748b',
         age_65: '#0369a1',
+        military_service: '#4338ca',
         reorg: '#6d28d9',
         other: '#94a3b8',
       };
@@ -584,18 +581,18 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
         document.getElementById('kpi-scope-tag').textContent = state.scope === 'all' ? 'Усі + СКМУ' : 'Лише міністерства';
         document.getElementById('kpi-total-people').textContent = String(uniquePeople);
-        document.getElementById('kpi-total-sub').textContent = `${appointCount} призначень · ${activeTerms.length} чинних зараз`;
+        document.getElementById('kpi-total-sub').textContent = `${appointCount} призначень, ${activeTerms.length} чинних`;
 
         document.getElementById('kpi-median-tenure').textContent = pluralYears(medYears);
         document.getElementById('kpi-median-bar').style.width = `${Math.min(100, (medYears / 5) * 100)}%`;
-        document.getElementById('kpi-mean-sub').textContent = `Середній: ${pluralYears(avgYears)} · загалом на посадах`;
+        document.getElementById('kpi-mean-sub').textContent = `Середній: ${pluralYears(avgYears)}`;
 
         document.getElementById('kpi-full-pct').textContent = `${Math.round(fullPct)}%`;
         document.getElementById('kpi-full-count').textContent = `${fullFive} із ${uniquePeople}`;
-        document.getElementById('kpi-full-sub').textContent = 'Досягли сукупно 5+ років стажу держсекретаря';
+        document.getElementById('kpi-full-sub').textContent = 'Досягли сукупно 5+ років';
 
         document.getElementById('kpi-noncomp-pct').textContent = `${Math.round(nonCompPct)}%`;
-        document.getElementById('kpi-noncomp-sub').textContent = `ВС: ${mlCount} · Карантин: ${qCount} · Конкурс: ${cCount}`;
+        document.getElementById('kpi-noncomp-sub').textContent = `ВС ${mlCount}, карантин ${qCount}, конкурс ${cCount}`;
 
         document.getElementById('kpi-active-count').textContent = String(activeTerms.length);
         document.getElementById('kpi-active-pct').textContent = `${Math.round(activeMlPct)}% ВС`;
@@ -654,7 +651,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         document.getElementById('dep-90d-sub').textContent = `${nearChange} із ${realDismissals.length} звільнень ДС міністерств`;
 
         document.getElementById('dep-ministers-avg').textContent = fmtNum(mean(overlaps), 1);
-        document.getElementById('dep-ministers-sub').textContent = `Медіана: ${fmtNum(median(overlaps), 1)} · за ${overlaps.length} каденціями міністерств`;
+        document.getElementById('dep-ministers-sub').textContent = `Медіана ${fmtNum(median(overlaps), 1)} (${overlaps.length} каденцій)`;
 
         document.getElementById('dep-political-pct').textContent = `${Math.round(polQuietPct)}%`;
         document.getElementById('dep-political-sub').textContent = `${polQuiet} із ${nonTransferDismissals.length} звільнень (без переводів)`;
@@ -698,6 +695,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             const g = btn.dataset.groundFilter;
             state.regGround = state.regGround === g ? 'all' : g;
             document.getElementById('reg-ground').value = state.regGround;
+            syncUrl();
             renderGrounds(terms);
             renderRegistry(terms, getPersonTotals(terms));
             document.getElementById('registry-section').scrollIntoView({ block: 'start' });
@@ -786,7 +784,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                   <span class="rank-ref-5y"></span>
                   <span class="rank-fill${isFull ? ' is-full' : ''}" style="width:${pct.toFixed(1)}%"></span>
                 </span>
-                <span class="rank-stat mono">${fmtNum(s.medianY, 1)} р. · ${s.count} ДС</span>
+                <span class="rank-stat mono">${fmtNum(s.medianY, 1)} р. <span class="rank-cnt">(${s.count})</span></span>
               </button>
             `;
           })
@@ -796,6 +794,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           row.addEventListener('click', () => {
             state.regMinistry = row.dataset.rankMin;
             document.getElementById('reg-ministry').value = state.regMinistry;
+            syncUrl();
             renderRegistry(terms, getPersonTotals(terms));
             document.getElementById('registry-section').scrollIntoView({ block: 'start' });
           });
@@ -999,11 +998,11 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                 <strong class="insp-name">${escapeHtml(d.name)}</strong>
                 <span class="insp-role">${escapeHtml(d.kind)}</span>
               </div>
-              <div class="insp-meta mono">
-                <span>${fmtDateUa(d.start)} – ${fmtDateUa(d.end)}</span>
-                <span>· ${fmtDuration(d.days)}</span>
-                ${d.regime ? `<span>· ${escapeHtml(d.regime)}</span>` : ''}
-                ${d.ground ? `<span>· ${escapeHtml(d.ground)}</span>` : ''}
+              <div class="insp-meta">
+                <span class="mono">${fmtDateUa(d.start)} – ${fmtDateUa(d.end)}</span>
+                <span>${fmtDuration(d.days)}</span>
+                ${d.regime ? `<span>${escapeHtml(d.regime)}</span>` : ''}
+                ${d.ground ? `<span>${escapeHtml(d.ground)}</span>` : ''}
               </div>
               ${d.note ? `<p class="insp-note">${escapeHtml(d.note)}</p>` : ''}
             </div>
@@ -1069,12 +1068,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             const fiveBadge = totalY >= 4.98 ? `<span class="badge badge-five mono">5+ р.</span>` : '';
             const actLinks = [];
             if (t.appointNreg) {
-              actLinks.push(`<a href="${actUrl(t.appointNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono">призн. ${escapeHtml(t.appointNreg)} ↗</a>`);
+              actLinks.push(`<a href="${actUrl(t.appointNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про призначення" aria-label="Акт про призначення ${escapeHtml(t.appointNreg)}">${escapeHtml(t.appointNreg)} ↗</a>`);
             }
             if (t.dismissNreg) {
-              actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono">звільн. ${escapeHtml(t.dismissNreg)} ↗</a>`);
+              actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Акт про звільнення" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
             }
-            const regimeBadge = `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
+            const regimeBadge = t.regime === 'competition'
+              ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[t.regime])}</span>`
+              : `<span class="badge badge-${t.regime}">${escapeHtml(REGIME_LABELS[t.regime] || t.regime)}</span>`;
             const groundText = t.isActive
               ? '<span class="status-active">Чинний зараз</span>'
               : `<span class="ground-text${t.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[t.dismissalGround] || t.dismissalGround || '—')}</span>`;
@@ -1089,7 +1090,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                 </th>
                 <td data-value="${escapeHtml(t.ministryShort)}">
                   <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
-                  <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ' · СКМУ' : ''}</div>
+                  <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
                 </td>
                 <td data-value="${t.startDate}" class="mono cell-period">
                   <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
@@ -1204,6 +1205,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             for (const p of govPills.querySelectorAll('.pill-btn')) {
               p.setAttribute('aria-pressed', String(p === btn));
             }
+            syncUrl();
             renderTimeline(getScopedTerms());
           });
         }
@@ -1228,6 +1230,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           for (const b of document.querySelectorAll('.scope-btn[data-scope]')) {
             b.setAttribute('aria-pressed', String(b === btn));
           }
+          syncUrl();
           renderAll();
         });
       }
@@ -1238,12 +1241,72 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           for (const b of document.querySelectorAll('.rank-sort-btn')) {
             b.setAttribute('aria-pressed', String(b === btn));
           }
+          syncUrl();
           renderRanking(getScopedTerms());
         });
       }
 
+      function syncUrl() {
+        const params = new URLSearchParams();
+        if (state.scope !== 'all') params.set('scope', state.scope);
+        if (state.tlGov !== 'all') params.set('gov', state.tlGov);
+        if (state.tlMinistry !== 'all') params.set('tl', state.tlMinistry);
+        if (state.rankSort !== 'median') params.set('rankSort', state.rankSort);
+        if (state.regStatus !== 'all') params.set('status', state.regStatus);
+        if (state.regMinistry !== 'all') params.set('ministry', state.regMinistry);
+        if (state.regRegime !== 'all') params.set('regime', state.regRegime);
+        if (state.regGround !== 'all') params.set('ground', state.regGround);
+        if (state.regSearch.trim()) params.set('q', state.regSearch.trim());
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
+      }
+
+      function applyUrlParams() {
+        const params = new URLSearchParams(location.search);
+        const scope = params.get('scope');
+        if (scope === 'all' || scope === 'ministry') {
+          state.scope = scope;
+          for (const b of document.querySelectorAll('.scope-btn[data-scope]')) {
+            b.setAttribute('aria-pressed', String(b.dataset.scope === state.scope));
+          }
+        }
+        const rankSort = params.get('rankSort');
+        if (rankSort === 'median' || rankSort === 'count') {
+          state.rankSort = rankSort;
+          for (const b of document.querySelectorAll('.rank-sort-btn')) {
+            b.setAttribute('aria-pressed', String(b.dataset.rankSort === state.rankSort));
+          }
+        }
+        const gov = params.get('gov');
+        if (gov) state.tlGov = gov;
+        const tl = params.get('tl');
+        if (tl) state.tlMinistry = tl;
+        const status = params.get('status');
+        if (status && ['all', 'active', 'dismissed'].includes(status)) {
+          state.regStatus = status;
+          document.getElementById('reg-status').value = status;
+        }
+        const ministry = params.get('ministry');
+        if (ministry) state.regMinistry = ministry;
+        const regime = params.get('regime');
+        if (regime && ['all', 'competition', 'quarantine', 'martial_law'].includes(regime)) {
+          state.regRegime = regime;
+          document.getElementById('reg-regime').value = regime;
+        }
+        const ground = params.get('ground');
+        if (ground && (ground === 'all' || GROUND_LABELS[ground])) {
+          state.regGround = ground;
+        }
+        const q = params.get('q');
+        if (q) {
+          state.regSearch = q;
+          document.getElementById('reg-search').value = q;
+        }
+      }
+
       document.getElementById('tl-ministry-filter').addEventListener('change', (e) => {
         state.tlMinistry = e.target.value;
+        syncUrl();
         renderTimeline(getScopedTerms());
       });
 
@@ -1254,26 +1317,31 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
       document.getElementById('reg-search').addEventListener('input', (e) => {
         state.regSearch = e.target.value;
+        syncUrl();
         const terms = getScopedTerms();
         renderRegistry(terms, getPersonTotals(terms));
       });
       document.getElementById('reg-status').addEventListener('change', (e) => {
         state.regStatus = e.target.value;
+        syncUrl();
         const terms = getScopedTerms();
         renderRegistry(terms, getPersonTotals(terms));
       });
       document.getElementById('reg-ministry').addEventListener('change', (e) => {
         state.regMinistry = e.target.value;
+        syncUrl();
         const terms = getScopedTerms();
         renderRegistry(terms, getPersonTotals(terms));
       });
       document.getElementById('reg-regime').addEventListener('change', (e) => {
         state.regRegime = e.target.value;
+        syncUrl();
         const terms = getScopedTerms();
         renderRegistry(terms, getPersonTotals(terms));
       });
       document.getElementById('reg-ground').addEventListener('change', (e) => {
         state.regGround = e.target.value;
+        syncUrl();
         const terms = getScopedTerms();
         renderGrounds(terms);
         renderRegistry(terms, getPersonTotals(terms));
@@ -1289,12 +1357,22 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         document.getElementById('reg-ministry').value = 'all';
         document.getElementById('reg-regime').value = 'all';
         document.getElementById('reg-ground').value = 'all';
+        syncUrl();
         const terms = getScopedTerms();
         renderGrounds(terms);
         renderRegistry(terms, getPersonTotals(terms));
       });
 
+      applyUrlParams();
       renderAll();
+      if (state.tlGov !== 'all') {
+        for (const p of document.querySelectorAll('#tl-gov-pills .pill-btn')) {
+          p.setAttribute('aria-pressed', String(p.dataset.gov === state.tlGov));
+        }
+      }
+      if (state.regGround !== 'all') {
+        document.getElementById('reg-ground').value = state.regGround;
+      }
     })();
   </script>
 </BaseLayout>
@@ -1436,9 +1514,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .kpi-card-primary {
-    border-color: var(--accent);
-    border-top-width: 3px;
-    background-color: var(--accent-soft);
+    border-top: 3px solid var(--accent);
   }
 
   .kpi-head {
@@ -1557,10 +1633,10 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .dep-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: help;
   }
 
   .dep-value {
@@ -1625,7 +1701,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .leg-ds-ml {
-    background: repeating-linear-gradient(-45deg, #1e3a8a, #1e3a8a 4px, #3154b3 4px, #3154b3 7px);
+    background-color: #1e3a8a;
   }
 
   .leg-tick {
@@ -1654,10 +1730,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .ctrl-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
   }
 
   .ctrl-select,
@@ -1954,7 +2029,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .tl-bar-ds.is-ml {
-    background: repeating-linear-gradient(-45deg, #1e3a8a, #1e3a8a 5px, #2f52b0 5px, #2f52b0 8px);
+    background-color: #1e3a8a;
   }
 
   .tl-bar-ds.is-dim {
@@ -2214,7 +2289,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .seg-ml {
-    background: repeating-linear-gradient(-45deg, #1e3a8a, #1e3a8a 4px, #3154b3 4px, #3154b3 7px);
+    background-color: #1e3a8a;
   }
 
   .year-label {
@@ -2232,15 +2307,14 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .ranking-axis {
     display: grid;
-    grid-template-columns: 165px minmax(0, 1fr) 115px;
+    grid-template-columns: 165px minmax(0, 1fr) 140px;
     gap: 1rem;
     padding-bottom: 0.5rem;
     margin-bottom: 0.4rem;
     border-bottom: 1px solid var(--rule);
-    font-size: 0.68rem;
+    font-size: 0.74rem;
+    font-weight: 600;
     color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   .ranking-axis-scale {
@@ -2257,9 +2331,13 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     flex-direction: column;
   }
 
+  .rank-cnt {
+    color: var(--ink-muted);
+  }
+
   .rank-row {
     display: grid;
-    grid-template-columns: 165px minmax(0, 1fr) 115px;
+    grid-template-columns: 165px minmax(0, 1fr) 140px;
     align-items: center;
     gap: 1rem;
     width: 100%;
@@ -2339,15 +2417,16 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     align-items: flex-end;
     gap: 0.75rem;
     margin-bottom: 1rem;
-    padding: 0.9rem;
-    border: 1px solid var(--rule);
-    background-color: var(--bg-subtle);
+    padding: 0 0 1rem;
+    border-bottom: 1px solid var(--rule);
   }
 
   .btn-reset {
     min-height: 36px;
     padding: 0 0.85rem;
-    font-size: 0.76rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
     background-color: var(--bg);
     color: var(--ink-secondary);
     border: 1px solid var(--rule);
@@ -2390,11 +2469,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   }
 
   .ds-table thead th {
-    font-family: var(--font-mono);
-    font-size: 0.69rem;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--ink-muted);
     border-bottom: 1px solid var(--rule-strong);
     white-space: nowrap;
@@ -2514,6 +2591,12 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     border: 1px solid transparent;
   }
 
+  .regime-plain {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
   .badge-competition {
     background-color: var(--accent-soft);
     color: var(--accent);
@@ -2623,10 +2706,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
   .method-title {
     margin: 0 0 0.45rem;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .method-text {

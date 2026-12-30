@@ -23,12 +23,12 @@ const initialDataJson = JSON.stringify({
       </div>
 
       <div class="date-controls">
-        <label for="as-of-date" class="date-label mono">Станом на</label>
+        <label for="as-of-date" class="date-label">Станом на</label>
         <input id="as-of-date" type="date" class="date-input mono" />
         <div class="date-presets">
-          <button type="button" class="preset-btn mono" data-preset="today">Сьогодні</button>
-          <button type="button" class="preset-btn mono" data-preset="plus6m">+6 міс.</button>
-          <button type="button" class="preset-btn mono" data-preset="plus1y">+1 рік</button>
+          <button type="button" class="preset-btn" data-preset="today">Сьогодні</button>
+          <button type="button" class="preset-btn" data-preset="plus6m">+6 міс.</button>
+          <button type="button" class="preset-btn" data-preset="plus1y">+1 рік</button>
         </div>
       </div>
     </div>
@@ -42,13 +42,10 @@ const initialDataJson = JSON.stringify({
           <div>
             <h1 class="page-title">Стаж Степана</h1>
             <p class="page-subtitle">
-              Розрахунок станом на <strong id="as-of-human">—</strong> · правило 30 днів у місяці, 12 місяців = 1 рік, без подвійного обліку накладань.
+              Розрахунок станом на <strong id="as-of-human">—</strong> без подвійного обліку накладань.
             </p>
           </div>
-          <div class="live-badge mono" id="live-status-badge">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>На сьогодні</span>
-          </div>
+          <div class="live-badge" id="live-status-badge" hidden></div>
         </div>
 
         <!-- Active periods -->
@@ -57,7 +54,7 @@ const initialDataJson = JSON.stringify({
 
       <!-- Main KPI Cards -->
       <section class="kpi-section">
-        <h2 class="block-label mono">Зведення за видами стажу</h2>
+        <h2 class="block-label">Зведення за видами стажу</h2>
         <div class="kpi-grid">
           <!-- 1. General -->
           <article class="kpi-card kpi-card-primary">
@@ -66,7 +63,6 @@ const initialDataJson = JSON.stringify({
               <span class="kpi-meta mono" id="kpi-general-days">—</span>
             </div>
             <div class="kpi-value" id="kpi-general-main">—</div>
-            <p class="kpi-note">Навчання, ФОП і робота за трудовими договорами без накладань</p>
             <dl class="kpi-sublist">
               <div class="sub-row">
                 <dt>Без навчання</dt>
@@ -87,11 +83,11 @@ const initialDataJson = JSON.stringify({
           <article class="kpi-card">
             <div class="kpi-head">
               <h3 class="kpi-title">Страховий стаж</h3>
-              <span class="kpi-meta mono">ПФУ + приріст</span>
+              <span class="kpi-meta">ПФУ + приріст</span>
             </div>
             <div class="kpi-value" id="kpi-insurance-main">—</div>
-            <p class="kpi-note">
-              База за витягом ПФУ на 31.10.2026 (11 р. 7 міс. 12 дн.) з автоматичним приростом
+            <p class="kpi-note" title="База за витягом ПФУ на 31.10.2026: 11 р. 7 міс. 12 дн.">
+              Витяг ПФУ (31.10.2026) з автоприростом
             </p>
             <div class="milestone-bar-wrap" id="bar-insurance"></div>
           </article>
@@ -103,7 +99,6 @@ const initialDataJson = JSON.stringify({
               <span class="kpi-meta mono" id="kpi-mgmt-days">—</span>
             </div>
             <div class="kpi-value" id="kpi-mgmt-main">—</div>
-            <p class="kpi-note">Усі керівні посади (включно з держслужбою, НКЦПФР, ДП і ТОВ)</p>
             <div class="milestone-bar-wrap" id="bar-mgmt"></div>
           </article>
 
@@ -114,7 +109,6 @@ const initialDataJson = JSON.stringify({
               <span class="kpi-meta mono" id="kpi-legal-days">—</span>
             </div>
             <div class="kpi-value" id="kpi-legal-main">—</div>
-            <p class="kpi-note">Робота за фахом і на юридичних посадах (без накладань)</p>
             <div class="milestone-bar-wrap" id="bar-legal"></div>
           </article>
 
@@ -125,7 +119,6 @@ const initialDataJson = JSON.stringify({
               <span class="kpi-meta mono" id="kpi-civil-days">—</span>
             </div>
             <div class="kpi-value" id="kpi-civil-main">—</div>
-            <p class="kpi-note">Категорії «Б», «В» та зарахований за законом період</p>
             <dl class="kpi-sublist">
               <div class="sub-row">
                 <dt>Категорія «Б»</dt>
@@ -146,9 +139,8 @@ const initialDataJson = JSON.stringify({
           <article class="kpi-card">
             <div class="kpi-head">
               <h3 class="kpi-title">Найближчі віхи</h3>
-              <span class="kpi-meta mono">Прогноз</span>
+              <span class="kpi-meta">Прогноз</span>
             </div>
-            <p class="kpi-note">Орієнтовні дати досягнення наступних круглих рубежів за поточної зайнятості</p>
             <ul class="milestones-list" id="milestones-list"></ul>
           </article>
         </div>
@@ -157,8 +149,8 @@ const initialDataJson = JSON.stringify({
       <!-- Visual Career Span Bar -->
       <section class="timeline-viz-section">
         <div class="viz-head">
-          <h2 class="block-label mono">Шкала стажу (2013 – зараз)</h2>
-          <div class="viz-legend mono">
+          <h2 class="block-label">Шкала стажу (2013–зараз)</h2>
+          <div class="viz-legend">
             <span><i class="swatch sw-edu"></i>Навчання</span>
             <span><i class="swatch sw-work"></i>Робота / ФОП</span>
             <span><i class="swatch sw-civil"></i>Держслужба</span>
@@ -172,7 +164,7 @@ const initialDataJson = JSON.stringify({
       <!-- Detailed Filterable Ledger -->
       <section class="ledger-section">
         <div class="ledger-head">
-          <h2 class="block-label mono">Реєстр періодів</h2>
+          <h2 class="block-label">Реєстр періодів</h2>
           <div class="filter-tabs" role="tablist" aria-label="Фільтр періодів стажу">
             <button type="button" class="filter-btn active" data-filter="all">
               Усі <span class="mono" id="cnt-all">25</span>
@@ -194,6 +186,10 @@ const initialDataJson = JSON.stringify({
 
         <div class="ledger-list" id="ledger-list"></div>
       </section>
+
+      <p class="stazh-footnote">
+        Правило обліку: 30 днів у місяці, 12 місяців = 1 рік; паралельні періоди зливаються без подвійного підрахунку. База страхового стажу за витягом ПФУ на 31.10.2026 — 11 р. 7 міс. 12 дн.
+      </p>
     </div>
   </main>
 
@@ -538,7 +534,7 @@ const initialDataJson = JSON.stringify({
                 ${p.note ? `<div class="ledger-note">${p.note}</div>` : ''}
                 ${
                   tags.length > 0
-                    ? `<div class="ledger-tags mono">${tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>`
+                    ? `<div class="ledger-tags">${tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>`
                     : ''
                 }
               </div>
@@ -559,10 +555,8 @@ const initialDataJson = JSON.stringify({
       const badge = document.getElementById('live-status-badge');
       if (badge) {
         const isToday = asOfIso === todayIso;
-        badge.innerHTML = isToday
-          ? `<span class="live-dot" aria-hidden="true"></span><span>На сьогодні</span>`
-          : `<span>Моделювання: ${fmtDateDot(asOfIso)}</span>`;
-        badge.classList.toggle('is-sim', !isToday);
+        badge.hidden = isToday;
+        badge.textContent = isToday ? '' : `Прогноз: ${fmtDateDot(asOfIso)}`;
       }
 
       // Active periods
@@ -580,7 +574,7 @@ const initialDataJson = JSON.stringify({
               <div class="active-card">
                 <div class="active-top">
                   <span class="active-org">${p.organization}</span>
-                  <span class="active-format mono">${p.format} · з ${fmtDateDot(p.start)}</span>
+                  <span class="active-format">${p.format}, з <span class="mono">${fmtDateDot(p.start)}</span></span>
                 </div>
                 <div class="active-bottom">
                   <span class="active-role">${p.role}</span>
@@ -609,7 +603,7 @@ const initialDataJson = JSON.stringify({
       const legal = calcTenure((p) => p.legal, asOfIso);
 
       setText('kpi-general-main', fmtYMD(gen));
-      setText('kpi-general-days', `${fmtNum(gen.calendarDays)} дн. · ${gen.periodsCount} пер.`);
+      setText('kpi-general-days', `${fmtNum(gen.calendarDays)} дн.`);
       setText('kpi-no-edu', fmtYMD(noEdu));
       setText('kpi-no-fop', fmtYMD(noFop));
       setText('kpi-work-only', fmtYMD(workOnly));
@@ -618,15 +612,15 @@ const initialDataJson = JSON.stringify({
       renderProgressBar('bar-insurance', ins, Math.max(12, ins.years + 1));
 
       setText('kpi-mgmt-main', fmtYMD(mgmt));
-      setText('kpi-mgmt-days', `${fmtNum(mgmt.calendarDays)} дн. · ${mgmt.periodsCount} пер.`);
+      setText('kpi-mgmt-days', `${fmtNum(mgmt.calendarDays)} дн.`);
       renderProgressBar('bar-mgmt', mgmt, Math.max(5, mgmt.years + 1));
 
       setText('kpi-legal-main', fmtYMD(legal));
-      setText('kpi-legal-days', `${fmtNum(legal.calendarDays)} дн. · ${legal.periodsCount} пер.`);
+      setText('kpi-legal-days', `${fmtNum(legal.calendarDays)} дн.`);
       renderProgressBar('bar-legal', legal, Math.max(3, legal.years + 1));
 
       setText('kpi-civil-main', fmtYMD(civil));
-      setText('kpi-civil-days', `${fmtNum(civil.calendarDays)} дн. · ${civil.periodsCount} пер.`);
+      setText('kpi-civil-days', `${fmtNum(civil.calendarDays)} дн.`);
       setText('kpi-civil-b', fmtYMD(civilB));
       setText('kpi-civil-v', fmtYMD(civilV));
       setText('kpi-civil-law', fmtYMD(civilLaw));
@@ -659,7 +653,7 @@ const initialDataJson = JSON.stringify({
             <li class="milestone-item">
               <span class="ms-label">${item.label}</span>
               <span class="ms-date mono">
-                ${item.res.dateIso ? `${fmtDateDot(item.res.dateIso)} · через ${fmtNum(item.res.daysLeft)} дн.` : 'Досягнуто ✓'}
+                ${item.res.dateIso ? `${fmtDateDot(item.res.dateIso)} (через ${fmtNum(item.res.daysLeft)} дн.)` : 'Досягнуто'}
               </span>
             </li>
           `
@@ -671,9 +665,20 @@ const initialDataJson = JSON.stringify({
       renderLedger(asOfIso);
     }
 
+    function syncUrl() {
+      const params = new URLSearchParams();
+      if (currentAsOf && currentAsOf !== todayIso) params.set('date', currentAsOf);
+      if (currentFilter && currentFilter !== 'all') params.set('filter', currentFilter);
+      const qs = params.toString();
+      history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
+    }
+
     // Event bindings
     dateInput?.addEventListener('change', () => {
-      if (dateInput.value) renderAll(dateInput.value);
+      if (dateInput.value) {
+        renderAll(dateInput.value);
+        syncUrl();
+      }
     });
 
     document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
@@ -685,6 +690,7 @@ const initialDataJson = JSON.stringify({
         const iso = toIsoLocal(d);
         if (dateInput) dateInput.value = iso;
         renderAll(iso);
+        syncUrl();
       });
     });
 
@@ -695,11 +701,23 @@ const initialDataJson = JSON.stringify({
           b.classList.toggle('active', b === btn);
         });
         renderLedger(currentAsOf);
+        syncUrl();
       });
     });
 
-    // Initial render
-    renderAll(todayIso);
+    // Initial render (restore from URL if present)
+    const initParams = new URLSearchParams(location.search);
+    const paramDate = initParams.get('date');
+    const paramFilter = initParams.get('filter');
+    const startIso = paramDate && /^\d{4}-\d{2}-\d{2}$/.test(paramDate) ? paramDate : todayIso;
+    if (dateInput) dateInput.value = startIso;
+    if (paramFilter && ['all', 'management', 'legal', 'civil', 'other'].includes(paramFilter)) {
+      currentFilter = paramFilter;
+      document.querySelectorAll('[data-filter]').forEach((b) => {
+        b.classList.toggle('active', (b as HTMLButtonElement).dataset.filter === currentFilter);
+      });
+    }
+    renderAll(startIso);
   </script>
 </BaseLayout>
 
@@ -758,10 +776,8 @@ const initialDataJson = JSON.stringify({
   }
 
   .date-label {
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
 
   .date-input {
@@ -833,38 +849,16 @@ const initialDataJson = JSON.stringify({
   .live-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.74rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-  }
-
-  .live-badge.is-sim {
     color: var(--ink);
     background-color: var(--bg-subtle);
-    border-color: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
   }
 
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    animation: pulse-dot 2s infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .live-dot {
-      animation: none;
-    }
+  .live-badge[hidden] {
+    display: none;
   }
 
   /* Active strip */
@@ -879,7 +873,6 @@ const initialDataJson = JSON.stringify({
     padding: 1.1rem 1.25rem;
     background-color: var(--bg-subtle);
     border: 1px solid var(--rule);
-    border-left: 3px solid var(--accent);
   }
 
   :global(.active-top) {
@@ -933,10 +926,10 @@ const initialDataJson = JSON.stringify({
     margin: 0 0 1.25rem;
     padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--rule-strong);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
 
@@ -1311,6 +1304,15 @@ const initialDataJson = JSON.stringify({
 
   :global(.dur-days) {
     font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .stazh-footnote {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    line-height: 1.55;
     color: var(--ink-muted);
   }
 
