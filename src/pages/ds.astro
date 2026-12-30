@@ -1175,7 +1175,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                     <div class="career-row">
                       <div class="cr-role">
                         <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
-                        <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
+                        <div class="cell-org">${escapeHtml(t.ministryShort)}</div>
                       </div>
                       <div class="cr-period mono">
                         <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
@@ -1246,7 +1246,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                 </th>
                 <td data-value="${escapeHtml(t.ministryShort)}">
                   <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
-                  <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
+                  <div class="cell-org">${escapeHtml(t.ministryShort)}</div>
                 </td>
                 <td data-value="${t.startDate}" class="mono cell-period">
                   <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
