@@ -148,9 +148,19 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         <div class="block-head block-head-flex">
           <div>
             <h2 id="registry-heading" class="block-title">Реєстр державних секретарів</h2>
-            <p class="block-desc">Кожен рядок — окрема каденція або повторне призначення з прямим посиланням на офіційні акти КМУ на порталі ВРУ.</p>
+            <p class="block-desc">Кожен рядок — окрема каденція або всі посади однієї людини з прямим посиланням на офіційні акти КМУ.</p>
           </div>
-          <span class="registry-count mono" id="registry-count">—</span>
+          <div class="registry-head-right">
+            <div class="scope-switch" role="group" aria-label="Режим відображення реєстру">
+              <button type="button" class="scope-btn reg-view-btn" data-reg-view="terms" aria-pressed="true">
+                За каденціями
+              </button>
+              <button type="button" class="scope-btn reg-view-btn" data-reg-view="people" aria-pressed="false">
+                За людьми
+              </button>
+            </div>
+            <span class="registry-count mono" id="registry-count">—</span>
+          </div>
         </div>
 
         <div class="filter-bar">
@@ -428,6 +438,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         regMinistry: 'all',
         regRegime: 'all',
         regGround: 'all',
+        regView: 'terms', // 'terms' | 'people'
         sortCol: 2,
         sortDir: 'descending',
       };
@@ -1065,9 +1076,110 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           return true;
         });
 
+        const tbody = document.getElementById('registry-tbody');
+
+        if (state.regView === 'people') {
+          const byPerson = new Map();
+          for (const t of filtered) {
+            if (!byPerson.has(t.personId)) byPerson.set(t.personId, []);
+            byPerson.get(t.personId).push(t);
+          }
+
+          const groups = [...byPerson.entries()].map(([pid, pTerms]) => {
+            pTerms.sort((a, b) => a.startDate.localeCompare(b.startDate));
+            const first = pTerms[0];
+            const last = pTerms[pTerms.length - 1];
+            const totalY = personTotals.get(pid) || pTerms.reduce((acc, item) => acc + item.years, 0);
+            const totalDays = Math.round(totalY * 365.2425);
+            return { pid, pTerms, first, last, totalY, totalDays };
+          });
+
+          document.getElementById('registry-count').textContent = `Показано ${groups.length} осіб (${filtered.length} призначень)`;
+
+          tbody.innerHTML = groups
+            .map(({ first, last, pTerms, totalY, totalDays }) => {
+              const fiveBadge = totalY >= 4.98 ? `<span class="badge badge-five mono">5+ р.</span>` : '';
+              const termWord = pTerms.length >= 2 && pTerms.length <= 4 ? 'каденції' : 'каденцій';
+              const multiBadge = pTerms.length > 1 ? `<span class="badge badge-count mono">${pTerms.length} ${termWord}</span>` : '';
+              const priorLine = first.priorApparatus ? `<div class="cell-prior">${escapeHtml(first.priorApparatus)}</div>` : '';
+
+              const rolesHtml = pTerms
+                .map((t) => `
+                  <div class="group-role-item">
+                    <div class="cell-role">${escapeHtml(t.roleTitle)}</div>
+                    <div class="cell-org">${escapeHtml(t.ministryShort)}${t.scope === 'scmu' ? ', СКМУ' : ''}</div>
+                  </div>
+                `)
+                .join('');
+
+              const periodsHtml = pTerms
+                .map((t) => `
+                  <div class="group-period-item">
+                    <span class="period-date">${fmtDateUa(t.startDate)}</span> – <span class="period-date">${t.isActive ? '<span class="status-active">дотепер</span>' : fmtDateUa(t.endDate)}</span>
+                  </div>
+                `)
+                .join('');
+
+              const uniqueRegimes = [...new Set(pTerms.map((t) => t.regime))];
+              const regimesHtml = uniqueRegimes
+                .map((r) =>
+                  r === 'competition'
+                    ? `<span class="regime-plain">${escapeHtml(REGIME_LABELS[r])}</span>`
+                    : `<span class="badge badge-${r}">${escapeHtml(REGIME_LABELS[r] || r)}</span>`
+                )
+                .join('');
+
+              const hasActive = pTerms.some((t) => t.isActive);
+              const groundText = hasActive
+                ? '<span class="status-active">На посаді</span>'
+                : `<span class="ground-text${last.dismissalGround === 'art_87_1' ? ' is-871' : ''}">${escapeHtml(GROUND_LABELS[last.dismissalGround] || last.dismissalGround || '—')}</span>`;
+              const notes = [...new Set(pTerms.map((t) => t.combinedNote).filter(Boolean))];
+              const noteLine = notes.length ? `<div class="cell-note">${escapeHtml(notes.join(' '))}</div>` : '';
+
+              const actLinks = [];
+              for (const t of pTerms) {
+                if (t.appointNreg) {
+                  actLinks.push(`<a href="${actUrl(t.appointNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Призначення (${escapeHtml(t.ministryShort)})" aria-label="Акт про призначення ${escapeHtml(t.appointNreg)}">${escapeHtml(t.appointNreg)} ↗</a>`);
+                }
+                if (t.dismissNreg) {
+                  actLinks.push(`<a href="${actUrl(t.dismissNreg)}" target="_blank" rel="noopener noreferrer" class="act-link mono" title="Звільнення (${escapeHtml(t.ministryShort)})" aria-label="Акт про звільнення ${escapeHtml(t.dismissNreg)}">${escapeHtml(t.dismissNreg)} ↗</a>`);
+                }
+              }
+
+              return `
+                <tr>
+                  <th scope="row" data-value="${escapeHtml(first.fullName)}">
+                    <div class="cell-person">${escapeHtml(first.fullName)} ${fiveBadge} ${multiBadge}</div>
+                    ${priorLine}
+                  </th>
+                  <td data-value="${escapeHtml(last.ministryShort)}">
+                    <div class="group-stack">${rolesHtml}</div>
+                  </td>
+                  <td data-value="${last.startDate}" class="mono cell-period">
+                    <div class="group-stack">${periodsHtml}</div>
+                  </td>
+                  <td data-value="${totalDays}" class="mono cell-dur">
+                    ${fmtDuration(totalDays)}
+                  </td>
+                  <td><div class="group-regimes">${regimesHtml}</div></td>
+                  <td>
+                    ${groundText}
+                    ${noteLine}
+                  </td>
+                  <td class="cell-acts">
+                    ${actLinks.length ? `<div class="cell-acts-list">${actLinks.join('')}</div>` : '—'}
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          applyTableSort(state.sortCol, state.sortDir, false);
+          return;
+        }
+
         document.getElementById('registry-count').textContent = `Показано ${filtered.length} із ${terms.length}`;
 
-        const tbody = document.getElementById('registry-tbody');
         tbody.innerHTML = filtered
           .map((t) => {
             const totalY = personTotals.get(t.personId) || t.years;
@@ -1262,6 +1374,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         if (state.regMinistry !== 'all') params.set('ministry', state.regMinistry);
         if (state.regRegime !== 'all') params.set('regime', state.regRegime);
         if (state.regGround !== 'all') params.set('ground', state.regGround);
+        if (state.regView !== 'terms') params.set('view', state.regView);
         if (state.regSearch.trim()) params.set('q', state.regSearch.trim());
         const qs = params.toString();
         history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
@@ -1303,11 +1416,30 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         if (ground && (ground === 'all' || GROUND_LABELS[ground])) {
           state.regGround = ground;
         }
+        const view = params.get('view');
+        if (view === 'terms' || view === 'people') {
+          state.regView = view;
+          for (const b of document.querySelectorAll('.reg-view-btn')) {
+            b.setAttribute('aria-pressed', String(b.dataset.regView === state.regView));
+          }
+        }
         const q = params.get('q');
         if (q) {
           state.regSearch = q;
           document.getElementById('reg-search').value = q;
         }
+      }
+
+      for (const btn of document.querySelectorAll('.reg-view-btn')) {
+        btn.addEventListener('click', () => {
+          state.regView = btn.dataset.regView;
+          for (const b of document.querySelectorAll('.reg-view-btn')) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          }
+          syncUrl();
+          const terms = getScopedTerms();
+          renderRegistry(terms, getPersonTotals(terms));
+        });
       }
 
       document.getElementById('tl-ministry-filter').addEventListener('change', (e) => {
@@ -2421,6 +2553,39 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     color: var(--ink-secondary);
     text-align: right;
     white-space: nowrap;
+  }
+
+  .registry-head-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .group-role-item + .group-role-item,
+  .group-period-item + .group-period-item {
+    padding-top: 0.4rem;
+    border-top: 1px dashed #e6eaf2;
+  }
+
+  .group-regimes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.28rem;
+  }
+
+  .badge-count {
+    background-color: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border-color: var(--rule);
+    font-size: 0.64rem;
   }
 
   /* Registry Table */
