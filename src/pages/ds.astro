@@ -181,9 +181,9 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
           </label>
 
           <label class="ctrl-field">
-            <span class="ctrl-label">Режим</span>
+            <span class="ctrl-label">Спосіб</span>
             <select id="reg-regime" class="ctrl-select">
-              <option value="all">Усі режими</option>
+              <option value="all">Усі способи</option>
               <option value="competition">Конкурс / повторно</option>
               <option value="quarantine">Карантин</option>
               <option value="martial_law">Воєнний стан</option>
@@ -233,7 +233,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
                     <span class="sort-ind" aria-hidden="true"></span>
                   </button>
                 </th>
-                <th scope="col" data-type="text">Режим</th>
+                <th scope="col" data-type="text">Спосіб</th>
                 <th scope="col" data-type="text">Підстава звільнення</th>
                 <th scope="col" data-type="text">Акти ВРУ</th>
               </tr>
@@ -328,7 +328,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
       <!-- Analytics: Dismissal Grounds + Appointment Regimes -->
       <section class="ds-section" aria-labelledby="charts-heading">
-        <h2 id="charts-heading" class="sr-only">Аналітика звільнень і режимів призначень</h2>
+        <h2 id="charts-heading" class="sr-only">Аналітика звільнень і способів призначень</h2>
         <div class="charts-grid">
           <article class="chart-card">
             <div class="chart-head">
@@ -340,7 +340,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
 
           <article class="chart-card">
             <div class="chart-head">
-              <h3 class="block-title-sm">Режими призначень за роками</h3>
+              <h3 class="block-title-sm">Способи призначень за роками</h3>
               <span class="chart-meta mono" id="regimes-total">—</span>
             </div>
             <div class="stacked-years" id="regimes-chart"></div>
@@ -2701,7 +2701,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     .ds-table tbody td:nth-child(2)::before { content: "Посада: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
     .ds-table tbody td:nth-child(3)::before { content: "Період: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
     .ds-table tbody td:nth-child(4)::before { content: "Строк: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
-    .ds-table tbody td:nth-child(5)::before { content: "Режим: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+    .ds-table tbody td:nth-child(5)::before { content: "Спосіб: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
     .ds-table tbody td:nth-child(6)::before { content: "Підстава: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
     .ds-table tbody td:nth-child(7)::before { content: "Акти: "; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
     .ds-table tbody td:nth-child(3) br { display: none; }
