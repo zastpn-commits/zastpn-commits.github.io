@@ -137,116 +137,6 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
         </div>
       </section>
 
-      <!-- Interactive Alignment Timeline -->
-      <section class="ds-section" aria-labelledby="timeline-heading">
-        <div class="block-head block-head-flex">
-          <div>
-            <h2 id="timeline-heading" class="block-title">Міністри vs Держсекретарі</h2>
-            <p class="block-desc">
-              Інтерактивна шкала 2016–2026 років за інституційними лініями міністерств. Натисни або наведи на смугу, щоб побачити точні дати, підставу звільнення та посилання на акт ВРУ.
-            </p>
-          </div>
-          <div class="timeline-legend">
-            <span class="leg-item"><i class="leg-swatch leg-min"></i>Міністр</span>
-            <span class="leg-item"><i class="leg-swatch leg-acting"></i>т.в.о.</span>
-            <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>ДС (конкурс / переведення)</span>
-            <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
-            <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
-            <span class="leg-item"><i class="leg-tick"></i>ст. 87-1</span>
-          </div>
-        </div>
-
-        <div class="timeline-controls">
-          <label class="ctrl-field">
-            <span class="ctrl-label">Міністерство</span>
-            <select id="tl-ministry-filter" class="ctrl-select">
-              <option value="all">Усі органи</option>
-            </select>
-          </label>
-
-          <div class="gov-pills" id="tl-gov-pills" role="group" aria-label="Фільтр за урядом">
-            <button type="button" class="pill-btn" data-gov="all" aria-pressed="true">2016–2026</button>
-          </div>
-
-          <label class="toggle-check">
-            <input type="checkbox" id="tl-highlight-special" />
-            <span>Підсвітити ВС і ст. 87-1</span>
-          </label>
-        </div>
-
-        <div class="timeline-shell">
-          <div class="timeline-scroll" id="timeline-scroll" tabindex="0" role="region" aria-label="Хронологія міністрів та державних секретарів">
-            <div class="timeline-canvas" id="timeline-canvas"></div>
-          </div>
-
-          <!-- Pinned / active detail inspector -->
-          <div class="tl-inspector" id="tl-inspector" aria-live="polite">
-            <span class="tl-inspector-hint">Обери будь-яку смугу на шкалі, щоб переглянути картку призначення й посилання на акт КМУ або ВРУ.</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Analytics: Dismissal Grounds + Appointment Regimes -->
-      <section class="ds-section" aria-labelledby="charts-heading">
-        <h2 id="charts-heading" class="sr-only">Аналітика звільнень і режимів призначень</h2>
-        <div class="charts-grid">
-          <article class="chart-card">
-            <div class="chart-head">
-              <h3 class="block-title-sm">Підстави звільнення</h3>
-              <span class="chart-meta mono" id="grounds-total">—</span>
-            </div>
-            <div class="hbar-list" id="grounds-chart"></div>
-          </article>
-
-          <article class="chart-card">
-            <div class="chart-head">
-              <h3 class="block-title-sm">Режими призначень за роками</h3>
-              <span class="chart-meta mono" id="regimes-total">—</span>
-            </div>
-            <div class="stacked-years" id="regimes-chart"></div>
-            <div class="chart-inline-legend">
-              <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс / повторно</span>
-              <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
-              <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Ministry Stability Ranking -->
-      <section class="ds-section" aria-labelledby="ranking-heading">
-        <div class="block-head block-head-flex">
-          <div>
-            <h2 id="ranking-heading" class="block-title">Рейтинг стабільності міністерств</h2>
-            <p class="block-desc">Порівняння тривалості роботи та плинності кадрів у кожній інституційній лінії відносно 5-річного строку.</p>
-          </div>
-          <div class="scope-switch" role="group" aria-label="Сортування рейтингу">
-            <button type="button" class="scope-btn rank-sort-btn" data-rank-sort="median" aria-pressed="true">
-              За медіаною
-            </button>
-            <button type="button" class="scope-btn rank-sort-btn" data-rank-sort="count" aria-pressed="false">
-              За кількістю ДС
-            </button>
-          </div>
-        </div>
-
-        <div class="ranking-card">
-          <div class="ranking-axis" aria-hidden="true">
-            <span class="ranking-axis-label">Міністерство</span>
-            <div class="ranking-axis-scale mono">
-              <span>0</span>
-              <span>1 р.</span>
-              <span>2 р.</span>
-              <span>3 р.</span>
-              <span>4 р.</span>
-              <span>5 р.</span>
-            </div>
-            <span class="ranking-axis-stat">Медіана, кількість ДС</span>
-          </div>
-          <div class="ranking-list" id="ranking-list"></div>
-        </div>
-      </section>
-
       <!-- Full Interactive Registry Table -->
       <section class="ds-section" id="registry-section" aria-labelledby="registry-heading">
         <div class="block-head block-head-flex">
@@ -344,6 +234,116 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
             </thead>
             <tbody id="registry-tbody"></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Interactive Alignment Timeline -->
+      <section class="ds-section" aria-labelledby="timeline-heading">
+        <div class="block-head block-head-flex">
+          <div>
+            <h2 id="timeline-heading" class="block-title">Міністри vs Держсекретарі</h2>
+            <p class="block-desc">
+              Інтерактивна шкала 2016–2026 років за інституційними лініями міністерств. Натисни або наведи на смугу, щоб побачити точні дати, підставу звільнення та посилання на акт ВРУ.
+            </p>
+          </div>
+          <div class="timeline-legend">
+            <span class="leg-item"><i class="leg-swatch leg-min"></i>Міністр</span>
+            <span class="leg-item"><i class="leg-swatch leg-acting"></i>т.в.о.</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>ДС (конкурс / переведення)</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
+            <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
+            <span class="leg-item"><i class="leg-tick"></i>ст. 87-1</span>
+          </div>
+        </div>
+
+        <div class="timeline-controls">
+          <label class="ctrl-field">
+            <span class="ctrl-label">Міністерство</span>
+            <select id="tl-ministry-filter" class="ctrl-select">
+              <option value="all">Усі органи</option>
+            </select>
+          </label>
+
+          <div class="gov-pills" id="tl-gov-pills" role="group" aria-label="Фільтр за урядом">
+            <button type="button" class="pill-btn" data-gov="all" aria-pressed="true">2016–2026</button>
+          </div>
+
+          <label class="toggle-check">
+            <input type="checkbox" id="tl-highlight-special" />
+            <span>Підсвітити ВС і ст. 87-1</span>
+          </label>
+        </div>
+
+        <div class="timeline-shell">
+          <div class="timeline-scroll" id="timeline-scroll" tabindex="0" role="region" aria-label="Хронологія міністрів та державних секретарів">
+            <div class="timeline-canvas" id="timeline-canvas"></div>
+          </div>
+
+          <!-- Pinned / active detail inspector -->
+          <div class="tl-inspector" id="tl-inspector" aria-live="polite">
+            <span class="tl-inspector-hint">Обери будь-яку смугу на шкалі, щоб переглянути картку призначення й посилання на акт КМУ або ВРУ.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ministry Stability Ranking -->
+      <section class="ds-section" aria-labelledby="ranking-heading">
+        <div class="block-head block-head-flex">
+          <div>
+            <h2 id="ranking-heading" class="block-title">Рейтинг стабільності міністерств</h2>
+            <p class="block-desc">Порівняння тривалості роботи та плинності кадрів у кожній інституційній лінії відносно 5-річного строку.</p>
+          </div>
+          <div class="scope-switch" role="group" aria-label="Сортування рейтингу">
+            <button type="button" class="scope-btn rank-sort-btn" data-rank-sort="median" aria-pressed="true">
+              За медіаною
+            </button>
+            <button type="button" class="scope-btn rank-sort-btn" data-rank-sort="count" aria-pressed="false">
+              За кількістю ДС
+            </button>
+          </div>
+        </div>
+
+        <div class="ranking-card">
+          <div class="ranking-axis" aria-hidden="true">
+            <span class="ranking-axis-label">Міністерство</span>
+            <div class="ranking-axis-scale mono">
+              <span>0</span>
+              <span>1 р.</span>
+              <span>2 р.</span>
+              <span>3 р.</span>
+              <span>4 р.</span>
+              <span>5 р.</span>
+            </div>
+            <span class="ranking-axis-stat">Медіана, кількість ДС</span>
+          </div>
+          <div class="ranking-list" id="ranking-list"></div>
+        </div>
+      </section>
+
+      <!-- Analytics: Dismissal Grounds + Appointment Regimes -->
+      <section class="ds-section" aria-labelledby="charts-heading">
+        <h2 id="charts-heading" class="sr-only">Аналітика звільнень і режимів призначень</h2>
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-head">
+              <h3 class="block-title-sm">Підстави звільнення</h3>
+              <span class="chart-meta mono" id="grounds-total">—</span>
+            </div>
+            <div class="hbar-list" id="grounds-chart"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h3 class="block-title-sm">Режими призначень за роками</h3>
+              <span class="chart-meta mono" id="regimes-total">—</span>
+            </div>
+            <div class="stacked-years" id="regimes-chart"></div>
+            <div class="chart-inline-legend">
+              <span class="leg-item"><i class="leg-swatch leg-ds-comp"></i>Конкурс / повторно</span>
+              <span class="leg-item"><i class="leg-swatch leg-ds-quar"></i>Карантин</span>
+              <span class="leg-item"><i class="leg-swatch leg-ds-ml"></i>Воєнний стан</span>
+            </div>
+          </article>
         </div>
       </section>
 
