@@ -1,14 +1,23 @@
 ---
 import { profile } from '../data/profile';
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-left">
-      <span class="footer-copy">© {year} {profile.name}</span>
+      <span class="footer-copy">{profile.name}</span>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <span class="mono footer-domain">zolotar.team</span>
+      <a
+        href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.uk"
+        target="_blank"
+        rel="noopener noreferrer license"
+        class="footer-license"
+        title="Ліцензія Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International"
+      >
+        CC BY-NC-SA 4.0
+      </a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="footer-domain">zolotar.team</span>
     </div>
 
     <div class="footer-projects">
@@ -58,6 +67,18 @@ const year = new Date().getFullYear();
 
   .footer-sep {
     color: rgba(255, 255, 255, 0.35);
+  }
+
+  .footer-license {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 150ms ease;
+  }
+
+  .footer-license:hover {
+    color: #ffffff;
   }
 
   .footer-domain {
