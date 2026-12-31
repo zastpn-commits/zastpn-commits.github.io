@@ -16,9 +16,7 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
   <header class="ds-header">
     <div class="container ds-header-inner">
       <div class="header-left">
-        <a href="/" class="brand" aria-label="Степан Золотар — головна">СЗ</a>
-        <span class="header-sep mono" aria-hidden="true">/</span>
-        <span class="header-crumb">Трекер державних секретарів</span>
+        <a href="/ds/" class="ds-header-title">Трекер державних секретарів</a>
       </div>
 
       <div class="header-controls">
@@ -1576,24 +1574,18 @@ const lastSyncedUa = `${syncD}.${syncM}.${syncY}`;
     gap: 0.65rem;
   }
 
-  .brand {
+  .ds-header-title {
     font-family: var(--font-display);
+    font-size: 1.08rem;
     font-weight: 700;
-    font-size: 1.38rem;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--accent);
-  }
-
-  .header-sep {
-    color: var(--ink-muted);
-    opacity: 0.5;
-  }
-
-  .header-crumb {
-    font-size: 0.92rem;
-    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     color: var(--ink);
+    transition: color 140ms ease;
+  }
+
+  .ds-header-title:hover {
+    color: var(--accent);
   }
 
   .header-controls {
